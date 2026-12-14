@@ -1,0 +1,25 @@
+@font-face{font-family:Pretendard;src:url(pretendard.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Space;src:url(space.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Plex;src:url(mono.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--sans:Pretendard,Arial,sans-serif;--display:Space,Pretendard,sans-serif;--mono:Plex,monospace;--pad:clamp(22px,5.3vw,110px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,figure,ul,ol,dl,dd{margin:0}
+a{text-decoration:none;color:inherit}
+button{color:inherit;font:inherit;border:0;background:none;padding:0;cursor:pointer}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.icon{display:inline-block;width:1.15em;height:1.15em;flex-shrink:0;vertical-align:middle}
+.top,footer,.brand,.social,footer nav,.top a,footer nav a,.lang,.insideNav{display:flex;align-items:center}
+.top,footer{position:relative;z-index:6;padding:0 var(--pad);height:88px;gap:32px}
+.brand{gap:13px;font:700 21px var(--display);letter-spacing:-.045em;white-space:nowrap;margin-right:auto}
+.logo{width:39px;height:32px}
+.top nav,footer nav{gap:27px;font:600 15px var(--display)}
+.social a,footer nav a{gap:4px}
+.top nav a:hover,footer nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.social .icon,footer nav .icon{font-size:.9em}
+.lang{gap:7px;font:500 14px var(--mono);padding:8px 0 8px 26px;position:relative}
+.lang:before{content:"";width:1px;height:17px;background:currentColor;opacity:.28;position:absolute;left:0}
+.lang .icon{width:18px;height:18px}
+@media(max-width:680px){.top{height:67px;gap:16px}.brand{font-size:17px;gap:8px}.logo{width:29px}.top nav{font-size:13px;gap:13px}.lang{font-size:13px;gap:5px;padding-left:14px}.lang .icon{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
