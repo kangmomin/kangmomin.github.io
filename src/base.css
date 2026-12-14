@@ -23,3 +23,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid cur
 .lang .icon{width:18px;height:18px}
 @media(max-width:680px){.top{height:67px;gap:16px}.brand{font-size:17px;gap:8px}.logo{width:29px}.top nav{font-size:13px;gap:13px}.lang{font-size:13px;gap:5px;padding-left:14px}.lang .icon{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Limit the Korean display faces to Hangul so English and metrics keep their own glyphs. */
+@font-face{font-family:"Black Han Sans";src:url(black-han-sans.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF}
+@font-face{font-family:"Wanted Sans";src:url(wanted.woff2) format("woff2");font-weight:400 1000;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF}
+@font-face{font-family:"Do Hyeon";src:url(do-hyeon.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF}
+@font-face{font-family:"Song Myung";src:url(song-myung.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF}
+body{--ko-title:"Black Han Sans";--title:Space,var(--ko-title),Pretendard,sans-serif}
+body.career{--ko-title:"Wanted Sans"}
+body.lab{--ko-title:"Do Hyeon"}
+body.studio{--ko-title:"Song Myung"}
+.road-link{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.road-link svg{width:18px;height:18px}
+.index .road-link{color:#ffdbac;border:1px solid #ffc78b77;border-radius:100px;padding:8px 16px;font:650 15px var(--display);transition:background .2s}
+.index .road-link:hover,.index .road-link.active{background:#ffdbac;color:#302343}
+body.index .brand span,body.index .shortcuts b,body.index .pin{font-family:var(--title);font-synthesis:none}
+body.index:lang(ko) .shortcuts b,body.index:lang(ko) .brand span{letter-spacing:.005em;line-height:1.3;padding-top:3px}
+body.index:lang(ko) .pin{padding-block:12px 10px}
+@media(max-width:740px){.index .top nav.social{display:none}.index .road-link{font-size:14px;padding:7px 12px}.index .top{gap:14px}}
+@media(max-width:370px){.index .road-link{font-size:13px;padding:7px 9px}.index .top{gap:10px}.index .brand{font-size:15px}.index .lang{padding-left:8px}}

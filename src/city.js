@@ -15,6 +15,8 @@ function start(){
   const scene=new T.Scene()
   const cam=new T.OrthographicCamera(-16,16,10,-10,.1,126)
   const {town,landmarks,traffic}=makeTown(scene)
+  const destinations=[...landmarks,traffic[0][0]]
+  const links=[...pins,$('.road-link')]
   // The far edge of the model blends into the illustrated skyline.
   const screenHeight={value:1}
   const fade=shader=>{
@@ -126,10 +128,11 @@ function start(){
     const r=map.getBoundingClientRect()
     cursor.set((e.clientX-r.left)/w*2-1,1-(e.clientY-r.top)/h*2)
     ray.setFromCamera(cursor,cam)
-    return landmarks.indexOf(ray.intersectObjects(landmarks,false)[0]?.object)
+    return destinations.indexOf(ray.intersectObjects(destinations,false)[0]?.object)
   }
   function hover(i){
     pins.forEach((pin,j)=>pin.classList.toggle('active',i===j))
+    links[3].classList.toggle('active',i===3)
     map.classList.toggle('target',i>=0)
   }
   for(const a of document.querySelectorAll('.shortcuts a')){
@@ -150,7 +153,7 @@ function start(){
   map.onpointerleave=()=>hover(-1)
   map.onpointerup=e=>{
     if(!drag||!e.isPrimary)return
-    if(!drag.moved)pins[hit(e)]?.click()
+    if(!drag.moved)links[hit(e)]?.click()
     drag=null;map.classList.remove('grabbing')
   }
   map.onpointercancel=()=>{drag=null;map.classList.remove('grabbing')}

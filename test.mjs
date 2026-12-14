@@ -16,7 +16,11 @@ const test=async(language,route)=>{
   assert.equal(await p.locator('html').getAttribute('lang'),language||'ko')
   assert.equal(await p.locator('h1').count(),1)
   for(const href of await p.locator('a[href],link[href],script[src]').evaluateAll(els=>els.map(e=>e.href||e.src))){
-    if(href.startsWith('file:'))assert(fs.existsSync(fileURLToPath(href)),href)
+    if(href.startsWith('file:')){
+      assert(fs.existsSync(fileURLToPath(href)),href)
+      const fragment=new URL(href).hash.slice(1)
+      if(fragment&&!fragment.includes('/'))assert(fs.readFileSync(fileURLToPath(href),'utf8').includes('id="'+fragment+'"'),href)
+    }
     else urls.add(href)
   }
   await p.addScriptTag({path:path.resolve('node_modules/axe-core/axe.min.js')})
@@ -25,6 +29,7 @@ const test=async(language,route)=>{
   if(!route){
     assert.equal(await p.locator('.fallback').count(),0,'WebGL initialization')
     assert.equal(await p.locator('.pin').count(),3)
+    assert(await p.locator('.road-link').isVisible())
     const start=await p.locator('.pin').first().getAttribute('style')
     await p.locator('#next').click()
     await p.waitForTimeout(150)
@@ -46,18 +51,57 @@ const test=async(language,route)=>{
       assert.equal(await visible.count(),1)
       assert((await visible.innerText()).includes((route==='lab'?cost:value)[i]))
     }
-    if(route==='career'){
-      await p.locator('.more>summary').click()
-      await p.locator('#case-10>summary').click()
-      assert(await p.locator('#case-10 .detail').isVisible())
+    const entries=p.locator('[data-subject]')
+    assert.equal(await entries.count(),route==='career'?14:9)
+    assert.equal(await p.locator('[data-subject][open]').count(),0)
+    for(const control of await p.locator('[data-topic]').all()){
+      await control.click()
+      assert.equal(await p.locator('[data-subject]:visible').count(),Number(await control.locator('small').textContent()))
     }
+    await p.locator('[data-topic="all"]').click()
+    for(const entry of await entries.all()){
+      await entry.locator('summary').click()
+      assert.equal(await entry.locator('dd:visible').count(),4)
+      await entry.locator('summary').click()
+    }
+    await entries.last().locator('summary').click()
   }else if(route==='studio'){
     const counts=[7,5,1,1,2,4,2]
     for(const [i,n] of counts.entries()){
       await p.locator('.filters button').nth(i).click()
       assert.equal(await p.locator('[data-role]:visible').count(),n)
-      assert.equal(await p.locator('[data-role][open]').count(),1)
+      assert.equal(await p.locator('[data-role][open]').count(),0)
+      const example=p.locator('[data-role]:visible').first()
+      await example.locator('summary').click()
+      assert(await example.locator('.detail').isVisible())
+      await example.locator('summary').click()
     }
+  }else if(route==='roadmap'){
+    const keys=['all','career','lab','studio']
+    const arrow=p.locator('[data-ride="1"]')
+    assert(await p.locator('[data-ride="-1"]').isDisabled())
+    const stops=p.locator('button[data-stop]')
+    assert.equal(await stops.count(),10)
+    for(let i=0;i<10;i++){
+      await stops.nth(i).click()
+      const texts=new Set()
+      for(const key of keys){
+        await p.locator('[data-lens="'+key+'"]').click()
+        const active=p.locator('[data-story]:visible')
+        assert.equal(await active.count(),1)
+        assert.equal(await active.getAttribute('data-story'),key)
+        assert.equal(new URL(p.url()).hash,'#'+key+'/'+await stops.nth(i).getAttribute('data-stop'))
+        texts.add(await active.locator('p').textContent())
+      }
+      assert.equal(texts.size,4)
+    }
+    assert(await arrow.isDisabled())
+    await stops.last().press('Home')
+    await arrow.click()
+    assert.equal(await p.locator('.rail [aria-current]').getAttribute('data-stop'),'web')
+    await p.locator('[data-ride="-1"]').click()
+    await stops.first().press('End')
+    assert.equal(await p.locator('.rail [aria-current]').getAttribute('data-stop'),'now')
   }else if(route==='resume'){
     await p.evaluate(()=>{window.print=()=>{window.printed=true}})
     await p.locator('#print').click()
@@ -82,11 +126,20 @@ const test=async(language,route)=>{
   await p.locator('.lang').click()
   await p.waitForLoadState('domcontentloaded')
   assert.equal(await p.locator('html').getAttribute('lang'),language?'ko':'en')
+  if(route==='roadmap')assert.equal(new URL(p.url()).hash,'#studio/now')
+  if(route==='career'||route==='lab'){
+    assert.equal(new URL(p.url()).hash,route==='career'?'#case-14':'#trip')
+    assert.equal(await p.locator('[data-subject][open]').count(),1)
+  }
+  if(['career','lab','studio'].includes(route)){
+    await p.locator('.road-link').click()
+    assert.equal(await p.locator('#journey').getAttribute('data-view'),route)
+  }
   await p.close()
   console.log(language||'ko',route||'city','OK')
 }
 try{
- for(const l of ['','en'])for(const route of ['career','lab','studio','resume',''])await test(l,route)
+ for(const l of ['','en'])for(const route of ['roadmap','career','lab','studio','resume',''])await test(l,route)
  const p=await browser.newPage()
  await p.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...a){return k.startsWith('webgl')?null:get.call(this,k,...a)}})
  await p.goto(pathToFileURL(path.join(root,'index.html')).href)

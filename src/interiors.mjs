@@ -1,4 +1,5 @@
 import { cases, projects, writing, conditions, measurements } from './content.mjs'
+import { careerRecords, labRecords, studyList, deliveries } from './experience.mjs'
 const two=i=>String(i).padStart(2,'0')
 export function inside({page,en,name,t,link,icon,ext,gh,blog,social}) {
  const tag=s=>`<div class="tag">${s}</div>`
@@ -7,7 +8,8 @@ export function inside({page,en,name,t,link,icon,ext,gh,blog,social}) {
  const record=(title,meta,copy)=>`<article class="record">${meta?tag(meta):''}<h3>${title}</h3><p>${copy}</p></article>`
  const summary=list=>`<dl class="summary">${list.map(([n,label])=>`<div><dt>${label}</dt><dd>${n}</dd></div>`).join('')}</dl>`
  const caseList=cases(t)
- const accordion=(start,end)=>caseList.slice(start,end).map(([head,result,...paras],i)=>`<details id="case-${start+i+1}"><summary><span class="seq">${two(start+i+1)}</span><span><strong>${head}</strong><span>${result}</span></span>${icon('plus')}</summary><div class="detail">${paras.map((p,j)=>`<p ${j===2?'class="note"':''}>${p}</p>`).join('')}</div></details>`).join('')
+ const context={t,icon,gh,ext}
+ const trail=(label)=>`<a class="backstory" href="${link('roadmap')}#${page}/maker">${icon('train')} ${label} ${icon('arrow')}</a>`
  const careerText=t('온라인 강의 서비스 백엔드를 첫 커밋부터 만들고 운영합니다. 이전에는 상품·가격 정책, 쿼리 성능과 MSSQL에서 PostgreSQL로의 데이터 이전을 담당했습니다.','I built the course platform backend from the first commit and run it today. Earlier I worked on pricing, query performance and the catalog migration from MSSQL to PostgreSQL.')
  const inabText=t('프로젝트마다 필요한 개발자와 팀을 꾸렸습니다. 통합 주문, 지역 관광, AI 동화 서비스 등 6건을 진행했습니다.','I brought developers together per project. We worked on six engagements including wholesale ordering, tourism and AI storytelling.')
  const jobs=record('PostMath',t('2025.11 — 현재  /  백엔드 개발','2025.11 — Present  /  Backend engineer'),careerText)+record('INAB',t('2023.12 — 2026.01  /  외주 개발 사업 운영','2023.12 — 2026.01  /  Independent developer'),inabText)
@@ -53,9 +55,9 @@ export function inside({page,en,name,t,link,icon,ext,gh,blog,social}) {
     <div class="links">${button(link('resume'),t('이력서 보기','Résumé'))}${ext(gh,'GitHub')}</div></div>${graph}</div>
     ${summary([['9.9 ms',t('진도 저장 p50 · 로컬','Progress save p50 · local')],['93%',t('강의 서비스 커밋 · 작성자 기준','Course service commits · by author')],[t('8.8배','8.8×'),t('AI 하네스 실험 비용 · 기본 대비','AI harness experiment cost vs baseline')]])}
     ${section('01 / EXPERIENCE',t('경력','Experience'),jobs+`<p class="note">${t('강의 서비스 전체 브랜치 1,250개 커밋 중 1,166개를 작성했습니다. 병합·버전 커밋이 포함되며, 이 중 871개에 AI 공동 작성 표시가 있습니다.','I authored 1,166 of 1,250 commits across all branches of the course service. This includes merges and version bumps. 871 of my commits carry an AI co-author tag.')}</p>`)}
-    ${section('02 / CASES',t('문제 해결 기록','Case studies'),accordion(0,5)+`<details class="more"><summary>${t('사례 6건 더 보기','Six more cases')} ${icon('plus')}</summary>${accordion(5,11)}</details>`)}
+    ${section('02 / CASES',t('문제 해결 기록','Case studies'),studyList(context,careerRecords(t,caseList),{data:t('데이터','Data'),ops:t('운영','Operations'),design:t('설계','Design')}),'cases')}
     ${section('03 / EXPERIMENT',t('AI 검증 도구','AI tooling'),record(t('도구의 비용도 측정합니다','Measuring my tools'),'',experiment)+button(link('lab'),t('실험 조건 비교','Compare setups')))}
-    ${section('04 / PROJECT',t('개인 서비스','Side project'),record('FRC', 'GO  /  WEBRTC  /  REACT',frc)+ext(gh+'/frc.engineer','GitHub'))}
+    ${section('04 / PROJECT',t('개인 서비스','Side project'),record('FRC','GO  /  WEBRTC  /  REACT',frc)+ext(gh+'/frc.engineer','GitHub')+trail(t('첫 서버부터 현재까지','Trace my backend career')))}
     ${section('05 / SKILLS',t('기술과 활동','Skills & activities'),stack+record(t('학력과 발표','Education and talks'),'',education+'. '+talk)+record(t('수상','Awards'),'',t('STAC 공모전 가작(2021) · 교내 전공실기 공모전 금상(2021), 은상(2023)','STAC honorable mention (2021) · School software competition, gold (2021) and silver (2023)'))+record(t('일하는 방식','How I work'),'',practice))}
     </main>`
  }
@@ -75,22 +77,26 @@ export function inside({page,en,name,t,link,icon,ext,gh,blog,social}) {
     ['harness-plugins',t('계획 검토부터 실제 API 호출까지, Claude Code 검증 절차를 묶었습니다.','A Claude Code workflow spanning plan review through real API calls.')],
     ['minmo-cli',t('이슈 하나에 작업 트리 하나를 연결합니다. 터미널과 커밋, PR, 메모를 한 화면에 모았습니다.','One worktree per issue. Terminals, commits, pull requests and notes share a workspace.')],
     ['mica',t('Rust로 SQLite 호환 엔진을 만들고 SQLite의 실행 결과와 대조했습니다.','A SQLite-compatible engine in Rust, checked against SQLite’s own results.')],
-    ['frc.engineer',frc]]
+    ['frc.engineer',frc],
+    ['quicknote',t('앱을 켜고 곧바로 Markdown으로 적을 수 있는 Windows 메모장입니다. Tauri로 만들었습니다.','An instant Markdown notepad for Windows, built with Tauri.')],
+    ['cpm',t('Codex 플러그인을 터미널에서 관리하기 위해 만든 명령줄 도구입니다.','A command-line manager for Codex plugins.')]]
    return `<main><div class="intro"><div>${tag('02    /    DEVELOPER LAB    /    '+name)}<h1>${t('AI 도구도<br><em>실험합니다.</em>','I test my<br><em>AI tools.</em>')}</h1><p>${t('8개월 동안 만든 검증 도구가 제값을 할까요? 같은 앱을 네 가지 조건으로 만들어 비용과 리뷰 결과를 비교했습니다.','Was my verification harness worth eight months of work? I compared cost and review scores across four setups for the same app.')}</p>
    <div class="links">${ext(gh+'/harness-plugins','harness-plugins')}${ext(blog,'Velog')}</div></div>${chart}</div>
    ${summary([[t('1,656회','1,656'),t('Claude Code 세션 · 기록 기준','Claude Code sessions logged')],['487',t('하네스 커밋 · 전체 브랜치','Harness commits · all branches')],['4.00 / 5',t('하네스 단독 블라인드 리뷰','Blind review · harness only')]])}
    <p class="note dataDate">${t('세션은 2025.12.23~2026.11.17 캐시 기준입니다. 5월 기록은 0으로 남아 있습니다. 커밋은 2026.04.03~12.10 집계입니다.','Session cache from Dec 23, 2025 to Nov 17, 2026. May was recorded as zero. Commits cover Apr 3 to Dec 10, 2026.')}</p>
-   ${section('01 / FINDINGS',t('측정 후 바꾼 것','What changed'),record(t('리뷰 점수와 비용은 함께 올랐습니다','Review scores and cost rose together'),'',experiment)+record(t('기능 검사는 한 항목 차이였습니다','One more functional check passed'),'',t('기본 조건은 43개, 하네스는 44개를 통과했습니다. 스킬만 쓴 조건은 세 번 모두 45개를 통과했습니다. 과제가 작고 표본이 적어 대규모 서비스에도 같은 결과가 나올지는 모릅니다. CLI 비용은 실제 청구액과 다를 수 있습니다.','The baseline passed 43 checks and the harness passed 44. Skills alone passed all 45 on every run. The small sample and task limit what we can infer about larger services. CLI cost estimates can differ from invoices.')))}
+   ${section('01 / EXPERIMENTS',t('실험과 개선 기록','Experiments'),studyList(context,labRecords(t),{ai:'AI',vision:t('이미지','Vision'),engine:t('성능','Performance'),ops:t('운영','Operations')}),'experiments')}
    ${section('02 / PRACTICE',t('검증하는 방식','My workflow'),record(t('직접 실행하고 다른 모델로 검토합니다','Run it, then get a second review'),'',t('실패하는 테스트를 먼저 씁니다. 구현 뒤에는 서버를 띄우고 실제 DB와 API로 확인합니다. 다른 모델의 지적도 재현 근거를 살핀 뒤 반영합니다.','I start with a failing test, then run the server against a real database and call its API. I check another model’s review against evidence before making changes.'))+record(t('사용 기록을 네 번 되읽었습니다','Four reviews of my own usage'),'',t('반복이 길어지는 지점과 비용이 집중되는 세션을 추적했습니다. 4월에 만든 하네스에 9월에는 난이도 구분을 넣고, 11월에는 규칙 검사를 lint로 옮겼습니다. 실험 후에는 스킬 8개와 에이전트 4개를 덜어냈습니다.','I tracked long loops and concentrated costs. I added task tiers to my April harness in September, moved mechanical checks to lint in November, and retired eight skills and four agents after the experiment.')))}
    ${section('03 / BUILDS',t('만든 도구와 서비스','Things I built'),repos.map(([repo,text])=>record(ext(gh+'/'+repo,repo),'',text)).join('')+record(ext('https://snap-share.xyz/','snap-share'),'',t('공유 코드로 사진을 골라 ZIP으로 받는 도구입니다.','A share code lets people choose photos and download a ZIP.')))}
    ${section('04 / NOTES',t('글과 발표','Writing & talks'),writing.map(([date,ko,english,slug])=>`<div class="post"><time>${date}</time>${ext('https://velog.io/@koldin108902/'+slug,t(ko,english))}</div>`).join('')+record('HYPER-WEB 2023','2023.11.25',talk)+record(t('동아리와 사내 공유','Teaching and sharing'),'',t('고등학교 동아리에서 HTML부터 React까지 가르쳤습니다. 지금은 동료들에게 API 스키마 생성과 실제 서버 테스트 도구를 공유합니다.','I taught HTML through React at my high school club. Today I share tools for API schemas and server tests with colleagues.')))}
-   ${section('05 / PRODUCT',t('제품 안의 AI','AI in production'),record(t('강의부터 퀴즈와 피드백까지','From lectures to quizzes and feedback'),'',t('강의 요약과 개념 퀴즈, 과제 영상 피드백 초안, 스마트펜 필기 분석을 만들었습니다. 요약은 최신 업로드와 일치할 때만 저장하고, 모델 응답의 형식과 길이를 검사합니다. 퀴즈는 강사가 승인한 뒤에만 학생에게 보입니다.','I built lecture summaries, quizzes, video feedback drafts and handwriting analysis. Summaries must match the latest upload, and responses pass schema and length checks. Students only see instructor-approved quizzes.'))+record(caseList[6][0],'',caseList[6][2]))}
+   ${section('05 / PRODUCT',t('제품 안의 AI','AI in production'),record(t('강의부터 퀴즈와 피드백까지','From lectures to quizzes and feedback'),'',t('강의 요약과 개념 퀴즈, 과제 영상 피드백 초안, 스마트펜 필기 분석을 만들었습니다. 영상이 다시 올라오면 이전 요약을 저장하지 않고 모델 응답의 형식과 길이를 검사합니다. 퀴즈는 강사가 승인한 뒤에만 학생에게 보입니다.','I built lecture summaries, quizzes, video feedback drafts and handwriting analysis. Summaries must match the latest upload, and responses pass schema and length checks. Students only see instructor-approved quizzes.'))+trail(t('실험으로 돌아보는 개발 로드맵','Explore my experiments over time')))}
    </main>`
  }
- return studio({t,name,tag,icon,section,record,ext,gh,practice,frc,caseList,social})
+ return studio({t,tag,icon,section,record,ext,gh,trail})
 }
 
-function studio({t,name,tag,icon,section,record,ext,gh,practice,frc,caseList,social}){
+function studio({t,tag,icon,section,record,ext,gh,trail}){
+ const stories=deliveries(t)
+ const steps=[t('요청','Need'),t('작업','Work'),t('결과','Outcome')]
  const jobs=projects(t)
  const roles=[t('백엔드','Backend'),t('풀스택','Full stack'),t('프론트엔드','Frontend')]
  const studioArt=`<svg viewBox="0 0 520 460" class="poster" aria-hidden="true">
@@ -112,9 +118,14 @@ function studio({t,name,tag,icon,section,record,ext,gh,practice,frc,caseList,soc
  <a class="scrollLink" href="#work">${t('프로젝트 둘러보기','Explore the work')} ${icon('down')}</a></div>${studioArt}</div>
  <div class="work" id="work">${tag('SELECTED WORK    /    2023 — 2026')}<h2>${t('협업 프로젝트','Selected work')}</h2>
  <div class="filters" role="group" aria-label="${t('역할과 분야','Role and domain')}">${[t('전체','All'),...roles].map((r,j)=>`<button data-filter="${j-1}" aria-pressed="${j===0}">${r} <sup>${j===0?7:jobs.filter(row=>row[1]===j-1).length}</sup></button>`).join('')}${[[t('결제','Payments'),[0,6]],[t('인증','Sign-in'),[0,1,2,5]],['AI',[2,5]]].map(([title,entries],k)=>`<button data-filter="${3+k}" data-entries="${entries.join(',')}" aria-pressed="false">${title} <sup>${entries.length}</sup></button>`).join('')}</div>
- <div class="catalog" aria-live="polite">${jobs.map(([date,role,title,copy,stack],i)=>`<details data-role="${role}" id="work-${i+1}" ${i?'':'open'}><summary><span class="seq">${two(i+1)}</span><strong>${title}</strong><span class="jobrole">${roles[role]}</span><time>${date}</time>${icon('plus')}</summary><div class="detail"><p>${copy}</p><b>${stack}</b></div></details>`).join('')}</div></div>
- ${section('01 / LIVE',t('운영하는 서비스','Live projects'),record(ext(gh+'/frc.engineer','FRC'),'GO  /  WEBRTC',frc)+record(ext('https://snap-share.xyz/','snap-share'),'GO  /  NEXT.JS',t('사진을 고른 뒤 한 번에 내려받는 도구입니다. 받는 사람은 구글 로그인 없이 공유 코드로 입장합니다.','Recipients can enter a share code, browse photos and download their selection in one ZIP without a Google sign-in.')))}
- ${section('02 / PROCESS',t('일하는 방식','Process'),record(t('만들기 전, 범위부터','Scope first'),'',t('2023년 12월부터 외주 개발을 시작했고 INAB를 운영하며 프로젝트별로 팀을 꾸렸습니다. 첫 논의에서 꼭 필요한 기능과 미뤄도 되는 기능을 나눕니다.','I began client work in December 2023 and formed project teams through INAB. In our first conversation, we separate what the release needs from what can wait.'))+record(t('배포 전, 실제로 확인','Test before release'),'',practice+' '+t('AI와 함께 만든 기능도 실제 서버에 요청을 보내 확인합니다.','I test AI-assisted features by sending requests to a running server.')))}
- ${section('03 / EXPERTISE',t('주요 개발 분야','Expertise'),[2,8,10].map(i=>record(caseList[i][0],'',caseList[i][1]+' '+caseList[i][2])).join('')+record(t('AI 기능 연동','AI integration'),'GO  /  JAVA  /  KOTLIN  /  POSTGRESQL',t('동화 생성과 강의 요약, 퀴즈 초안을 구현했습니다. 긴 작업은 백그라운드에서 진행하고 결과 형식을 검사한 뒤 전달합니다.','I built story generation, lecture summaries and quiz drafts. Long jobs run in the background, and their results are validated before delivery.')))}
+ <div class="catalog" aria-live="polite">${jobs.map(([date,role,title,,stack],i)=>{
+   const [outcome,...paragraphs]=stories[i]
+   return `<details data-role="${role}" id="work-${i+1}">
+     <summary><span class="seq">${two(i+1)}</span><strong>${title}</strong><span class="jobrole">${roles[role]}</span><time>${date}</time>${icon('plus')}<span class="outcome">${outcome}</span></summary>
+     <div class="detail">${paragraphs.length?`<dl>${paragraphs.map((text,j)=>`<div><dt>${steps[j]}</dt><dd>${text}</dd></div>`).join('')}</dl>`:''}<b>${stack}</b></div></details>`
+ }).join('')}</div></div>
+ ${section('01 / LIVE',t('운영하는 서비스','Live projects'),record(ext(gh+'/frc.engineer','FRC'),'GO  /  WEBRTC',t('같은 팀의 드라이버와 엔지니어가 주행 데이터를 함께 보는 서비스입니다. 드라이버는 Windows 설치 프로그램으로 데이터를 보내고 팀은 브라우저에서 확인합니다.','Drivers and engineers on the same team share race data. Drivers send telemetry through a Windows app and the team follows it in a browser.'))+record(ext('https://snap-share.xyz/','snap-share'),'GO  /  NEXT.JS',t('사진을 고른 뒤 한 번에 내려받는 도구입니다. 받는 사람은 구글 로그인 없이 공유 코드로 입장합니다.','Recipients can enter a share code, browse photos and download their selection in one ZIP without a Google sign-in.')))}
+ ${section('02 / PROCESS',t('함께 일하는 방식','Working together'),record(t('만들기 전, 범위부터','Scope first'),'',t('2023년 12월부터 외주 개발을 시작했고 INAB를 운영하며 프로젝트별로 팀을 꾸렸습니다. 첫 논의에서 꼭 필요한 기능과 미뤄도 되는 기능을 나눕니다.','I began client work in December 2023 and formed project teams through INAB. We separate what the release needs from what can wait.'))+record(t('납품 전, 사용자의 순서대로','Test the customer journey'),'',t('결제와 인증처럼 여러 서비스를 오가는 기능은 실제 서버에 요청을 보내 확인합니다. 상담 결제 서비스에서는 결제를 마치고 돌아오는 경로까지 브라우저에서 확인했습니다.','I check flows such as sign-in and payments against running services. For the consultation project, that included what the customer saw after returning from checkout.'))+trail(t('첫 협업부터 납품까지','From teammates to clients')))}
+ ${section('03 / EXPERTISE',t('제품을 운영하며','After release'),record(t('구매한 강의 중 일부만 환불한다면','Refunding part of a course bundle'),t('결제 · 수강권','PAYMENTS  /  ACCESS'),t('장바구니에 여러 강의가 들어 있어도 수강권마다 결제와 취소 상태를 판단합니다. 운영자가 먼저 환불한 뒤 결제사 알림이 또 와도 같은 취소 건을 중복 처리하지 않습니다.','Each enrollment carries its own payment and cancellation status. A later payment notification does not repeat a refund that an operator already issued.'))+record(t('업로드와 재생 사이의 대기','The wait between upload and playback'),t('영상 · 인코딩','VIDEO  /  ENCODING'),t('첫 영상의 인코딩이 끝나기를 기다리지 않고 다음 파일을 올릴 수 있도록 업로드와 영상 준비 단계를 분리했습니다. 재생은 준비가 끝난 영상에만 허용합니다.','I separated file transfer from video preparation so the next upload can start while encoding continues. Playback is limited to ready videos.')))}
  </main>`
 }

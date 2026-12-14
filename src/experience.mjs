@@ -1,0 +1,191 @@
+// Stable fragment IDs double as destinations for the railway and shared links.
+export function careerRecords(t, cases){
+  const from=(n,group,problem,approach,check,scope)=>({
+    id:'case-'+n,group,title:cases[n-1][0],summary:cases[n-1][1],problem,approach,check,scope
+  })
+  return [
+    from(1,'design',
+      t('수강권과 결제, 학습 보상을 새로 연결해야 했습니다. 첫 커밋에는 헬스 체크와 DB 연결만 있었습니다.','The first commit had a health check and a database connection. Enrollment, payment and rewards still needed to work together.'),
+      t('기능이 늘 때마다 계층 규칙을 다시 검토하는 일부터 줄였습니다. 의존 방향과 ORM 태그, 오류 형식, 라우트 목록을 코드로 검사하고 기능별로 배포 순서와 롤백 방법을 기록했습니다.','I reduced repeated manual review by turning dependency boundaries, ORM tags, error formats and the route inventory into executable checks. Each feature also has a release order and rollback plan.'),
+      cases[0][3],cases[0][4]),
+    from(2,'data',
+      t('진도 저장에서 한 구간이 약 69ms를 썼습니다. 과거 이력도 읽는 LATERAL 쿼리가 활성 행만 담은 부분 인덱스를 못 써서 약 4.3만 행을 30번 읽고 있었습니다.','One step in a progress save took about 69 ms. A LATERAL query needed historical records, so it could not use the active-only index. It read roughly 43,000 rows 30 times.'),
+      t('실제 조회·잠금 조건에 맞춰 인덱스 4개를 추가했습니다. 보상은 요약부터 조회하고 필요할 때만 상세를 읽도록 바꿨습니다. 쓰기 트랜잭션 6개에는 잠금 대기 상한을 뒀습니다.','I added four indexes matched to the actual read and lock conditions. Reward calculation now reads a summary before requesting details. Six write transactions have explicit lock timeouts.'),
+      cases[1][3],cases[1][4]),
+    from(3,'ops',
+      t('주문과 결제는 다른 서비스에 있습니다. 강의 쪽에는 결제 이벤트가 두 번 오거나 취소가 먼저 올 수 있어 도착 순서만 믿으면 환불한 강의가 다시 열릴 수 있었습니다.','An external service owns orders and payments. Repeated or out-of-order events could restore access to a refunded course if arrival order determined the outcome.'),
+      cases[2][2],
+      t('운영자가 먼저 환불한 뒤 실제 취소 이벤트가 오면 재전달로 처리합니다. 각 메시지의 결과를 한 줄로 기록하고, 연결할 수 없는 결제는 재전달 큐에 넣고 경보를 보냅니다.','After a manual refund, the eventual cancellation is handled as a redelivery. Each message has a logged outcome. Unmatched payments trigger an alert and enter a retry queue.'),
+      t('구독이 멈춘 동안에는 주문을 받지 않습니다. 주문을 계속 받는 것보다 결제 후 접근 권한을 지급하지 못하는 상황을 피하는 쪽을 택했습니다.','Checkout pauses while the subscriber is offline. This trades availability for a lower risk of charging a learner without granting access.')),
+    from(4,'design',
+      t('시즌 테이블은 수강권 만료일과 달력, 정산, 채팅, 리포트가 함께 읽었습니다. 기준을 코스로 바꿀 때 한 경로라도 남으면 이전 버전이 필요한 데이터가 사라집니다.','Expiration rules, calendars, settlements, chat and reports shared a season table. Removing it early could strand a reader on the old schema.'),
+      t('RFC에 의존 관계를 먼저 그렸습니다. 컬럼 추가와 채우기, 읽기 전환, 이전 경로 삭제, 마지막 컬럼 제거를 7개 작업으로 나누고 병합 순서를 정했습니다.','I mapped dependencies in an RFC. Seven ordered changes added and backfilled columns, switched reads, removed old paths and finally dropped obsolete columns.'),
+      t('시즌 테이블과 옛 API, 권한, 오류 코드를 정리했습니다. 배포 이미지만 이전 버전으로 되돌릴 수 없는 구간도 따로 표시했습니다.','I retired the table, old endpoints, permissions and error codes, and marked releases where rolling back the application image alone would be unsafe.'),
+      t('스키마를 삭제한 뒤에는 예전 서버가 기대하는 데이터까지 복구해야 합니다. 그래서 삭제를 마지막 작업으로 뒀습니다.','After deletion, rollback also requires restoring the data expected by earlier versions. That is why deletion came last.')),
+    from(5,'data',
+      t('검색 결과의 ID를 하나씩 바인딩하면서 PostgreSQL 파라미터 65,535개 한도를 넘겼습니다. 검색 개수를 자르면 사용자가 보려던 결과가 사라집니다.','Binding each search ID separately exceeded the 65,535 parameter limit. Capping search results would have discarded matches.'),
+      cases[4][2],cases[4][3],cases[4][4]),
+    from(6,'ops',
+      t('영상 전송이 끝나도 인코딩 확인이 끝날 때까지 업로드 슬롯을 돌려주지 못했습니다. 느린 인코딩이 다음 영상의 업로드까지 막았습니다.','Upload slots stayed occupied until encoding finished. A slow encode could block the next transfer.'),
+      t('업로드, 인코딩, 준비 완료와 실패를 별도 상태로 나눴습니다. 이전 상태가 일치하는 경우에만 다음 상태를 쓰고, 파일 이동이 실패하면 앞서 반영한 변경을 되돌립니다.','I split uploading, encoding, ready and failed into separate states. Each transition checks the previous state. A failed move triggers compensation.'),
+      t('파일을 옮긴 시점에 슬롯을 반환하도록 했습니다. 전송 동시 실행 수와 인코딩 대기 시간이 서로 묶이지 않습니다.','Slots now return immediately after the file move. Encoding wait time no longer determines transfer concurrency.'),
+      t('슬롯 반환 시점과 영상이 재생 가능한 시점은 다릅니다. 재생은 인코딩 완료가 확인된 뒤에 열립니다.','A released upload slot does not mean a video is playable. Playback still waits for a successful encode.')),
+    from(7,'ops',
+      t('학습 보상 정산은 별도 파드에서 한 번에 처리했습니다. 한 대상의 실패로 전체 작업이 멈추면 어디까지 지급했는지 알아야 재시작할 수 있었습니다.','A standalone settlement job stopped on one failing record. Restarting safely depended on knowing exactly which rewards had been issued.'),
+      t('호출당 20초를 쓰는 API로 옮겼습니다. 대상마다 트랜잭션을 열고 시간이 끝나면 진행 중인 건만 되돌립니다. 응답은 마지막 커밋의 ID를 돌려줍니다.','I moved the job into an API with a 20-second budget and one transaction per recipient. At the deadline only the in-flight item rolls back. The response returns the last committed ID.'),
+      t('스케줄러는 그 ID부터 이어 갑니다. 같은 위치를 다시 호출해도 지급 원장의 유일 키가 중복을 막습니다. 정산 전용 파드와 권한도 제거했습니다.','The scheduler resumes from the cursor. A unique ledger key guards against duplicate payouts on retry. I removed the dedicated pod and its permissions.'),
+      t('개별 실패는 건너뛰고 집계합니다. 연속 세 번 실패하면 중단해 장애가 계속되는 동안 무작정 진행하지 않도록 했습니다.','Individual failures are counted and skipped. Three consecutive failures halt processing to contain a persistent problem.')),
+    from(8,'data',
+      t('심층 검색에서 정렬 키를 구하는 상관 서브쿼리가 반복됐습니다. 같은 값을 세 번씩 평가하는 실행 계획이었습니다.','A deep search used a correlated scalar subquery as a sort key. Its plan evaluated the same value three times.'),
+      t('먼저 GROUP BY로 한 번에 집계해 약 200초를 130초로 줄였습니다. 남은 중복 평가는 JOIN 하나로 합쳤습니다.','I grouped the work into a single aggregation, reducing about 200 seconds to 130. One join then replaced the remaining repeated evaluation.'),
+      t('캐시가 데워진 상태에서 메인 쿼리는 19초가 걸렸습니다. 여전히 느린 구간을 실행 계획에서 다시 찾아 후속 작업으로 남겼습니다.','The main query took 19 seconds with a warm cache. I examined the remaining slow steps and recorded the next bottleneck.'),
+      t('스테이징 또는 로컬 실행 계획의 시간입니다. 사용자에게 응답이 돌아오기까지 걸리는 전체 시간은 별도로 봐야 합니다.','These are staging or local query plan timings. End-to-end user latency would need separate measurement.')),
+    from(9,'ops',
+      t('5GiB 상한에 가까운 파일이 제한 시간 직전에 도착하면 전송 직후 필요한 작업까지 취소될 수 있었습니다.','A file near the 5 GiB limit could finish just before the deadline and leave no time for subsequent processing.'),
+      t('헤더에서 한도를 넘는 요청은 본문을 받기 전에 거절하고 실제 스트림에도 상한을 적용했습니다. 서버 읽기 20분, 쓰기 21분, 로드밸런서 22분으로 맞추고 수신과 후처리를 분리했습니다.','I checked both the header and the stream. Read, write and load balancer timeouts are 20, 21 and 22 minutes. Post-processing gets a separate deadline.'),
+      t('축소한 상한에서 경계 조건 5개를 확인하고 실제 TCP 연결로 본문을 전송하기 전 거절되는지 검사했습니다. Go race 테스트도 통과했습니다.','I checked five boundary conditions at a reduced limit, verified early rejection on a real TCP connection and ran the Go race detector.'),
+      t('배포 환경에서 5GiB 전체를 업로드하는 시험은 하지 않았습니다.','A full-size 5 GiB upload in the deployed environment remains untested.')),
+    from(10,'data',
+      t('MSSQL의 상품 하나가 PostgreSQL에서는 여러 판매 단위로 나뉩니다. 전체 행 수가 같아야 한다는 기준을 쓸 수 없었습니다.','One MSSQL product could become multiple sales units in PostgreSQL. A row count alone could not establish correctness.'),
+      t('Go CLI에서 상품과 항목, 매핑을 나눠 이전했습니다. 후속 보정 작업 10개 이상을 실행기 하나로 묶고, 잠금 범위를 페이지 단위로 나눴습니다.','A Go CLI migrates products, items and mappings separately. I consolidated at least ten correction jobs into one runner and scoped locks to each page.'),
+      t('비교기 세 종류와 단계 간 의존성을 둔 실행기로 원본과 결과를 대조합니다. 고아 데이터 제외와 항목 공유 기준도 문서로 남겼습니다.','Three comparators and a dependency-aware runner reconcile source and destination. I documented orphan exclusions and rules for sharing items.'),
+      t('제외 대상과 다대일 매핑은 별도의 규칙으로 비교합니다. 단순한 건수 차이만으로 누락을 판정하지 않습니다.','Exclusions and many-to-one relationships require their own checks. A difference in counts alone cannot identify a missing item.')),
+    from(11,'design',
+      t('문의 접근 권한을 각 요청 경로에서 따로 판단하면 새 기능에서 검증을 빠뜨릴 수 있습니다. 재고도 읽기와 쓰기를 분리하면 동시에 갱신될 때 결과가 달라집니다.','Separate permission checks could be omitted in a new handler. Separate inventory reads and writes also left room for competing changes.'),
+      t('문의 처리 경로 7곳의 권한 검사를 유스케이스 계층으로 옮겼습니다. 재고 변경은 결과가 음수가 되지 않아야 한다는 조건과 쓰기를 한 문장에 묶었습니다.','I moved access checks for seven support handlers into the use case layer. A single conditional statement applies a stock change only when its result is nonnegative.'),
+      t('다른 진입점에서도 같은 권한 규칙을 재사용합니다. 재고는 갱신 순간의 값을 기준으로 조건을 확인합니다.','Different entry points now reuse one permission rule. Stock eligibility is evaluated against the value at update time.'),
+      t('수정한 문의 경로와 재고 갱신의 범위에 한정한 결과입니다.','These changes cover the reviewed support paths and inventory operations.')),
+    {id:'case-12',group:'data',title:t('구매 가능 여부 조회의 전체 스캔','A full scan on purchase eligibility'),
+      summary:t('구매 조건을 다시 써서 한 번의 조회를 5.5초에서 수 ms로 줄였습니다.','An eligibility query dropped from 5.5 seconds to a few milliseconds.'),
+      problem:t('쿼리 계획기가 대상 행 수를 잘못 추정해 필요한 데이터보다 훨씬 넓은 범위를 훑고 있었습니다.','An inaccurate row estimate led the planner to scan much more data than needed.'),
+      approach:t('GIN 인덱스를 활용할 수 있는 배열 겹침 조건으로 바꿨습니다. 판정에 필요한 컬럼 하나만 조회하고 더 이상 쓰이지 않는 분기를 지웠습니다.','I used an array overlap condition supported by the GIN index, selected only the required column and removed an obsolete branch.'),
+      check:t('변경 전후 실행 계획을 대조했습니다. 구매 조건 판정에 쓴 단일 쿼리의 실행 시간이 수 ms까지 내려갔습니다.','I compared execution plans before and after the change. The single eligibility query finished in a few milliseconds.'),
+      scope:t('스테이징 또는 로컬에서 확인한 쿼리 시간입니다. 결제 요청 전체의 응답 시간과 구분합니다.','This is a staging or local query timing. Checkout as a whole was outside the measurement.')},
+    {id:'case-13',group:'ops',title:t('영상 전사 작업의 임시 디스크','Temporary storage for transcribing video'),
+      summary:t('영상 전체를 내려받던 작업에서 임시 디스크에는 음성만 남겼습니다.','Transcription now stores only the audio track on temporary disk.'),
+      problem:t('과제 영상을 전사하려면 먼저 음성을 뽑아야 했습니다. 원본 영상을 파드에 저장하다가 임시 디스크가 모자랐습니다.','Transcription needed the audio track, but saving the original video first exhausted temporary storage on the pod.'),
+      approach:t('ffmpeg의 구간 요청을 로컬 프록시가 받아 저장소에서 해당 부분만 읽도록 했습니다. 쓴 구간은 보관하지 않습니다.','I gave ffmpeg a local proxy that fetches the requested ranges from storage and discards them after use.'),
+      check:t('영상은 디스크에 저장하지 않습니다. 중간에 저장소 읽기가 끊기면 부분 전사문을 저장하지 않고 실패로 처리합니다.','Video never lands on local disk. An interrupted read fails the job so incomplete transcripts cannot be saved.'),
+      scope:t('추출한 음성 파일을 보관할 공간은 여전히 필요합니다.','The extracted audio track still needs temporary space.')},
+    {id:'case-14',group:'design',title:t('코드를 고친 뒤 문서가 뒤처질 때','Keeping designs in step with code'),
+      summary:t('변경한 코드와 어긋난 문서를 찾아 사람이 확인하는 단계를 추가했습니다.','Changes now flag outdated design documents for a human decision.'),
+      problem:t('API 계약과 DB 설계, 상태 전이를 따로 기록하다 보니 한 기능을 바꿨을 때 함께 고쳐야 할 문서가 여러 곳에 있었습니다.','API contracts, database designs and state transitions live in separate documents. A single change can affect several at once.'),
+      approach:t('구현을 마칠 때 관련 문서를 찾아 코드와 비교합니다. 의도한 변경인지 구현 오류인지 모호할 때는 차이를 먼저 보여주고 사람이 방향을 정합니다.','After implementation I compare related designs with the code. If intent is ambiguous, a person reviews the difference before either side changes.'),
+      check:t('API와 DB 설계, 시퀀스, RFC 등을 포함해 문서 91개를 새로 작성했고 변경 후 동기화 절차를 작업 흐름에 넣었습니다.','I authored 91 design documents including APIs, schemas, sequences and RFCs, and added a synchronization step after code changes.'),
+      scope:t('91개는 새 문서 수입니다. 문서 불일치가 얼마나 줄었는지는 따로 집계하지 않았습니다.','The count measures new documents. I did not separately measure a reduction in inconsistencies.')}
+  ]
+}
+
+export function labRecords(t){
+  return [
+    ['harness','ai','harness-plugins',
+      t('검증 도구를 쓰면 결과가 얼마나 달라질까','Was the verification harness worth its cost?'),
+      t('리뷰는 3.27점에서 4.00점으로 올랐지만 CLI 추정 비용도 8.8배가 됐습니다.','Blind review scores rose from 3.27 to 4.00 while estimated cost rose 8.8×.'),
+      t('8개월 동안 계획 검토와 테스트, 리뷰를 자동화했습니다. 모든 작업에 그만한 절차가 필요한지 숫자로 확인하고 싶었습니다.','After eight months of automating planning, testing and review, I wanted to know which tasks justified the full workflow.'),
+      t('같은 회의실 예약 앱을 기본, 하네스, 스킬만, 둘 다의 네 조건으로 각각 세 번 만들었습니다. 기능 검사와 블라인드 리뷰를 따로 진행했습니다.','I ran a meeting room booking task three times under each of four conditions. Functional checks and blind reviews were assessed separately.'),
+      t('기본은 43/45, 하네스는 44/45, 스킬만 쓰면 세 번 모두 45/45였습니다. 비용 중앙값은 기본 1.08달러, 하네스 9.52달러였습니다. 가벼운 작업 경로를 추가하고 반복을 세 번으로 제한했습니다.','The baseline passed 43 of 45 checks and the harness passed 44. Skills alone passed all 45 on every run. Median cost rose from $1.08 to $9.52. I added a lighter workflow and capped retries at three.'),
+      t('작은 과제의 CLI 추정치입니다. 통계 검정을 하지 않았고 대규모 서비스의 청구액으로 환산할 수 없습니다.','These are CLI estimates on a small task. I ran no significance test and would not extrapolate to large-service bills.')],
+    ['tone','ai','',
+      t('피드백 말투를 바꾸자 주제 판정도 바뀌었습니다','Changing the tone also changed the verdict'),
+      t('판정과 문체 수정을 분리해 주제 일치 답안을 잘못 거절한 횟수를 22회 중 9회에서 0회로 줄였습니다.','Separating tone from judgment cut false rejections from 9 to 0 in 22 trials.'),
+      t('학생 피드백을 친근하게 쓰라는 조건을 추가하자 강의 주제에 맞는 제출이 엉뚱한 답안으로 분류되기 시작했습니다.','When I requested a more conversational tone, the model started rejecting submissions that matched the lesson.'),
+      t('호출 한 번이 비용과 지연 면에서 유리했습니다. 프롬프트 배치와 분량을 바꿔도 오류가 반복돼 먼저 주제를 판단한 뒤 말투만 바꾸는 경로와 비교했습니다.','A single call was cheaper and faster. Reordering and shortening the prompt did not remove the error, so I tested a separate rewrite after classification.'),
+      t('같은 유형의 가상 입력에서 한 번에 처리하면 9회, 두 단계에서는 0회 잘못 거절했습니다. 판단을 먼저 고정하는 두 단계 방식을 유지했습니다.','With synthetic submissions that matched the lesson, the single call rejected nine while the two-step version rejected none. I kept the two-step flow.'),
+      t('특정 모델과 입력에서 얻은 결과입니다. 요약이 없는 경우와 문체 변환이 피드백의 강도까지 바꾸는 문제는 별도로 확인해야 했습니다.','These results cover one model and one input group. Missing summaries and rewrites that weaken feedback need separate checks.')],
+    ['rag','ai','',
+      t('임베딩을 바꿀 때 같은 문장을 또 읽힐까','Reusing extracted keys across embedding models'),
+      t('문단과 검색 키를 분리해 재추출 없이 0.0024달러로 다시 임베딩했습니다.','Re-embedding the test index cost $0.0024 without repeating model extraction.'),
+      t('교재를 나누는 방법과 임베딩 모델을 비교하려는데 앞 단계의 언어 모델 호출까지 되풀이하면 비용 차이가 섞였습니다.','Comparing embedding models was difficult when changing a model also repeated upstream language-model work.'),
+      t('문단과 검색 키 벡터를 따로 저장했습니다. AI가 문단을 나눌 때는 범위와 제목만 받고 실제 텍스트는 원문에서 다시 꺼냅니다.','I stored passage and key vectors separately. The model returns ranges and titles for chunking, and I recover the text from the source.'),
+      t('교재 3권의 문단 색인에서 조각 1,411개와 검색 토픽 486개를 연결했습니다. 최초 실행은 0.097달러, 기존 키를 재사용한 재임베딩은 0.0024달러였습니다.','The test index linked 1,411 passages to 486 search topics across three books. The first run cost $0.097 and re-embedding existing keys cost $0.0024.'),
+      t('두 실행의 작업 범위가 다릅니다. 전체 교재의 검색 정확도나 같은 작업의 비용 개선률을 잰 실험은 아닙니다.','The runs performed different work. They establish neither a like-for-like speedup nor corpus-wide retrieval accuracy.')],
+    ['orb','vision','',
+      t('페이지는 찾았는데 보정은 틀렸습니다','The right page, the wrong crop'),
+      t('특징점을 1,500개에서 300개로 줄이자 매칭 p50이 11.4ms에서 0.53ms로 줄었습니다.','Reducing the feature cap from 1,500 to 300 brought median matching time from 11.4 ms to 0.53 ms.'),
+      t('문서 사진에서 원본 페이지를 찾는 것과, 기울어진 사진을 원본 좌표에 맞추는 것은 서로 다른 작업입니다. 한쪽의 점수만 보면 손실을 놓칩니다.','Finding the source page and aligning a tilted photo to it are separate tasks. One metric could hide a regression in the other.'),
+      t('ORB 특징점 상한을 바꿔 가며 매칭 시간, 첫 번째 검색 결과, 크롭과 기울기가 모두 맞은 비율을 나눠 측정했습니다.','I varied the ORB feature cap and measured matching time, top-result correctness and the number of completely correct alignments.'),
+      t('두 조건 모두 검색 1위는 120개 중 116개가 맞았습니다. 하지만 정형화는 2,160건 중 1,953건에서 1,476건으로 줄었습니다. 두 지표를 따로 평가해야 한다고 공유했습니다.','Both settings returned 116 correct top results out of 120. Fully correct alignments fell from 1,953 to 1,476 out of 2,160. I shared why the two metrics need separate evaluation.'),
+      t('문서 이미지 실험의 매칭 구간입니다. 검색 결과가 같아도 보정까지 필요한 용도에는 같은 설정을 적용할 근거가 부족합니다.','These are matching-stage results from a document image experiment. Equal retrieval scores do not justify the same settings for alignment.')],
+    ['mica','engine','mica',
+      t('바뀌지 않은 인덱스까지 쓰고 있었습니다','An UPDATE that rewrote unchanged index entries'),
+      t('Mica의 인덱스 5개·10만 행 UPDATE가 9.3초에서 2.6초로 줄었습니다.','A 100,000-row UPDATE with five indexes in Mica fell from 9.3 s to 2.6 s.'),
+      t('Rust로 만든 SQL 엔진에서 한 컬럼만 갱신해도 기존 인덱스 항목을 다시 쓰고 있었습니다. 인덱스가 많을수록 불필요한 쓰기도 따라 늘었습니다.','My Rust SQL engine rewrote index entries during single-column updates, so every extra index could add unnecessary writes.'),
+      t('행 변경 뒤에도 값이 그대로인 인덱스 항목을 구분해 다시 쓰는 경로에서 제외했습니다.','I identified index entries that would have the same value after an update and skipped the rewrite for those entries.'),
+      t('10만 행을 일괄 갱신하는 조건으로 실행 시간을 비교했습니다. 호환성은 SQLite가 Mica 파일을 인덱스로 읽는 사례와 결과 대조 테스트로 확인했습니다.','I timed a bulk update over 100,000 rows. Compatibility checks included reading Mica files through indexes in SQLite and comparing results.'),
+      t('특정 갱신 패턴의 엔진 실험입니다. 인덱스 키 자체가 바뀌는 경우나 SQLite 전체와의 속도 비교로 일반화할 수 없습니다.','The benchmark covers one update pattern. It does not establish results for changed index keys or overall performance relative to SQLite.')],
+    ['telemetry','engine','frc.engineer',
+      t('레이스 요약 한 번에 무엇을 보낼까','What belongs in a race summary?'),
+      t('차량 24대·78랩·이벤트 150개 조건에서 JSON을 84,241바이트로 확인했습니다.','The 24-car, 78-lap, 150-event test serialized to 84,241 bytes.'),
+      t('모든 차량의 랩별 상세 정보를 담는 설계는 약 340KB였습니다. 한 번에 전달하려는 데이터가 SCTP 전송 한도보다 컸습니다.','A design carrying per-lap detail for every car was about 340 KB, beyond the intended SCTP message limit.'),
+      t('요약 화면이 쓰지 않는 리플레이 데이터를 전송 경로에서 제외했습니다. 이벤트 기록도 최근 150개까지로 제한했습니다.','I removed replay data from the summary path and bounded the event buffer at 150 entries.'),
+      t('최대 구성으로 JSON을 직렬화해 크기를 확인했습니다. 랩별 상세를 전부 넣는 안은 채택하지 않았습니다.','I checked the serialized size with the maximum configuration and dropped the full per-lap design.'),
+      t('340KB는 설계안의 추정치이고 84,241바이트는 직렬화 테스트입니다. 네트워크에서 측정한 처리량은 아닙니다.','The 340 KB figure is a design estimate. The second is a serialization result. Neither measures network throughput.')],
+    ['render','engine','frc.engineer',
+      t('지도 밖의 화면이 초당 60번 갱신된 이유','A 60 Hz redraw on a screen without a map'),
+      t('차량 좌표가 바뀔 때마다 방송 화면이 다시 그려지는 경로를 제거했습니다.','Position updates no longer trigger a redraw of the broadcast screen.'),
+      t('FRC 방송 화면이 Zustand 전체 상태를 구독했습니다. 좌표를 표시하지 않는 부분도 위치 패킷이 도착할 때마다 다시 렌더링됐습니다.','The FRC broadcast screen subscribed to the entire Zustand store. Every position packet rerendered components that did not display coordinates.'),
+      t('운전자와 세션, 게임 형식처럼 화면에서 실제로 읽는 값만 구독했습니다. 고빈도 입력은 이를 쓰는 화면으로 한정했습니다.','I narrowed subscriptions to drivers, session data and game format. Only views that consume position data now subscribe to it.'),
+      t('방송 화면과 전략 보드에서 위치 갱신을 분리했습니다. 초당 60번이던 위치 이벤트가 해당 화면의 렌더링을 다시 요청하지 않습니다.','I separated position changes from the broadcast view and strategy board. The 60 Hz position feed no longer invalidates those views.'),
+      t('위치 변경으로 인한 렌더링만 제거했습니다. 전체 화면의 초당 프레임 수를 측정한 결과는 없습니다.','The change removes renders caused by positions. I did not measure a frame-rate improvement for the whole application.')],
+    ['artifacts','ops','frc.engineer',
+      t('배포 파일을 매번 보관할 필요가 있을까','Which build artifacts need to survive?'),
+      t('릴리스 태그에서만 업로드하도록 바꿔 CI 산출물을 53개에서 1개로 줄였습니다.','Uploading on release tags only reduced stored CI artifacts from 53 to one.'),
+      t('릴리스로 배포하지 않는 빌드도 산출물을 올렸고, 파일은 90일 동안 남았습니다.','Builds uploaded artifacts even when there was no release. Files remained for 90 days.'),
+      t('배포에 쓰는 태그에서만 산출물을 업로드하도록 하고 CI 보관 기간을 3일로 줄였습니다.','I limited uploads to release tags and reduced CI retention to three days.'),
+      t('정리 후 남은 산출물은 125MB짜리 한 개였습니다. 사용자용 Windows 설치 파일은 GitHub Release로 배포합니다.','The remaining artifact was 125 MB. Windows installers for users are distributed through GitHub Releases.'),
+      t('빌드 산출물 개수를 비교한 값입니다. 비용 절감액은 따로 집계하지 않았습니다.','The measurement covers artifact count. I did not estimate a billing reduction.')],
+    ['trip','ops','',
+      t('여행 사진을 한 장씩 처리한 이유','Why I processed trip photos one at a time'),
+      t('이미지 처리 방식을 직렬로 바꿔 Edge 함수의 동시 작업량을 제한했습니다.','Serial image processing limits concurrent work in the edge function.'),
+      t('여행 사진 회고 앱 snapping-trip에서 여러 이미지 작업이 겹치면 Edge 함수의 CPU와 메모리 한도가 문제가 됐습니다.','Concurrent photo operations in my trip journal app, snapping-trip, put pressure on the edge function’s CPU and memory limits.'),
+      t('한 사진을 처리한 뒤 다음 사진으로 넘어가게 했습니다. 여러 장의 작업이 동시에 자원을 점유하지 않게 하는 쪽을 택했습니다.','I made each operation finish before starting the next so several images would not consume resources simultaneously.'),
+      t('개인용으로 배포한 앱에 반영했습니다. 이 변경을 포함해 기능·성능·운영 등 개선 항목 105개를 정리하고 적용했습니다.','I shipped the change in my personal app as part of 105 improvements across functionality, performance, operations and other areas.'),
+      t('전체 처리 시간이 짧아졌다는 측정은 없습니다. 목표는 동시 자원 사용량을 묶는 것이었습니다.','I did not measure a reduction in total time. The goal was to bound concurrent resource use.')]
+  ].map(([id,group,repo,title,summary,problem,approach,check,scope])=>({id,group,repo,title,summary,problem,approach,check,scope}))
+}
+
+export function studyList(ctx,items,labels){
+  const {icon,ext,gh,t}=ctx
+  const headings=[t('문제','Problem'),t('선택과 구현','Decision'),t('확인한 결과','Result'),t('적용 범위','Scope')]
+  const tabs=[['all',t('전체','All')],...Object.entries(labels)]
+  return `<div class="studies">
+    <div class="subjects" role="group" aria-label="${t('기록 분야','Filter by topic')}">
+    ${tabs.map(([key,label])=>`<button data-topic="${key}" aria-pressed="${key==='all'}">${label} <small>${items.filter(s=>key==='all'||s.group===key).length}</small></button>`).join('')}
+    </div>
+    ${items.map((entry,i)=>`<details id="${entry.id}" data-subject="${entry.group}">
+      <summary><span class="seq">${String(i+1).padStart(2,'0')}</span><span><strong>${entry.title}</strong><span>${entry.summary}</span></span>${icon('plus')}</summary>
+      <div class="detail"><dl>${[entry.problem,entry.approach,entry.check,entry.scope].map((part,j)=>`<div><dt>${headings[j]}</dt><dd>${part}</dd></div>`).join('')}</dl>
+        <div class="sources"><a href="#${entry.id}"># ${t('이 기록 링크','Permalink')}</a>${entry.repo?ext(gh+'/'+entry.repo,entry.repo):''}</div>
+      </div></details>`).join('')}
+    </div>`
+}
+
+export function deliveries(t){
+ return [
+  [t('한 번에 최대 100만 건이 오던 도매처 API에 캐시를 적용했습니다.','I cached supplier responses of up to a million records.'),
+   t('주문이 들어올 때 외부 도매처가 한 번에 3만~100만 건을 돌려줬습니다. 같은 데이터를 다시 요청하는 비용이 주문 흐름에 그대로 더해졌습니다.','A supplier could return 30,000 to one million records at once. Repeating those requests held up ordering.'),
+   t('기획 단계에서 비용에 비해 사용 가치가 낮은 기능을 정리했습니다. 공급처 응답을 Redis에 보관해 다시 쓰고, 결제와 인증, 관리 화면과 이메일 알림을 연결했습니다.','We removed low-value features during planning. I reused supplier responses through Redis and connected payments, sign-in, admin screens and email alerts.'),
+   t('기존 응답을 쓸 수 있는 요청은 외부 조회를 건너뜁니다. 건수는 한 번의 응답 크기이며 주문 처리량을 뜻하지 않습니다.','Requests with a cached response can skip the supplier call. The count describes records in a response, not order throughput.')],
+  [t('기존 서비스에 세 가지 소셜 로그인과 문자 인증을 연결했습니다.','I integrated three sign-in providers and SMS verification.'),
+   t('운영 중인 코드의 기능을 유지하면서 여러 로그인 경로와 인증이 필요했습니다.','The existing service needed more sign-in options and phone verification.'),
+   t('기존 코드를 정리한 뒤 Google, 카카오, 네이버 로그인과 문자 인증을 연결하고 반복 조회에 Redis를 적용했습니다.','I refactored existing code, integrated Google, Kakao, Naver and SMS verification, then cached recurring reads in Redis.'),
+   t('11월 14일부터 29일까지 인증과 조회 경로를 백엔드에서 담당했습니다.','I delivered backend work for sign-in, verification and data retrieval from November 14 to 29.')],
+  [t('사용자의 대화에 따라 이야기가 이어지도록 채팅과 생성을 연결했습니다.','I connected chat and story generation so the narrative could continue.'),
+   t('생성한 동화를 사용자가 읽고 이어서 대화할 수 있어야 했습니다.','Readers needed to continue a conversation after a story was generated.'),
+   t('회원과 채팅을 기준으로 동화와 대화 생성 흐름을 연결했습니다. 미디어 파일과 예약 작업을 관리하는 서버 기능도 함께 구현했습니다.','I connected member accounts and chat to story and dialogue generation. I also built backend support for media and scheduled tasks.'),
+   t('문자 인증부터 회원 관리, 채팅과 미디어까지 한 백엔드에서 제공했습니다.','The delivered backend covered SMS verification, accounts, chat and media.')],
+  [t('기술 구성만 공개하는 프로젝트입니다.','Only the technology stack is public.')],
+  [t('React 화면의 오류를 고치고 서버에서 손볼 지점을 정리했습니다.','I fixed React issues and documented server-side improvements.'),
+   t('기존 서비스의 기능 추가와 오류 수정을 함께 맡았습니다.','The assignment included both feature work and fixes in an existing service.'),
+   t('React에서 해결할 수 있는 문제는 화면 코드와 함께 정리하고, 백엔드 변경이 필요한 문제는 나눠 기록했습니다.','I addressed client-side issues while refactoring the React code and listed changes that required server work separately.'),
+   t('화면 수정과 기능 추가를 마치고 서버 쪽 개선 사항은 담당자에게 인계했습니다.','I delivered the frontend changes and handed the backend recommendations to the responsible team.')],
+  [t('동화가 완성되면 휴대폰으로 알려 주는 흐름을 만들었습니다.','I added a push notification when a story is ready.'),
+   t('일기를 보낸 뒤 언어 모델이 동화를 만드는 동안 사용자가 완료 시점을 알기 어려웠습니다.','Readers needed to know when a story generated from a diary entry was ready.'),
+   t('문자 인증과 생성 요청, 별도 언어 모델 서버를 연결하고 생성이 끝나는 시점에 FCM 알림을 보내도록 했습니다.','I linked SMS verification, generation requests and the language model server, then triggered an FCM notification on completion.'),
+   t('사용자는 생성 화면을 계속 보고 있지 않아도 알림을 받고 돌아올 수 있습니다.','Readers can leave the generation screen and come back when notified.')],
+  [t('결제 후 복귀 문제를 수정하고 브라우저 테스트 19건을 통과했습니다.','I repaired the post-payment redirect and passed 19 browser tests.'),
+   t('결제를 마쳐도 사용자가 서비스로 돌아오지 못하는 문제가 있었습니다. 상담원에게는 계정 복구 경로도 필요했습니다.','Customers could finish paying but fail to return to the service. Staff also needed an account recovery path.'),
+   t('결제 후 돌아오는 경로를 복구하고 상담원용 비밀번호 재설정 링크에 만료 시간을 적용했습니다.','I repaired the return path and added expiring password reset links for consultants.'),
+   t('Playwright로 실제 브라우저에서 실행한 종단 간 테스트 19건이 통과했습니다.','All 19 end-to-end scenarios passed in a browser with Playwright.')]
+ ]
+}
