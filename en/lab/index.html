@@ -6,11 +6,12 @@
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/base.css"><link rel="stylesheet" href="../../assets/inside.css">
 <link rel="stylesheet" href="../../assets/railway.css">
+<link rel="stylesheet" href="../../assets/workflow.css">
 <script defer src="../../assets/inside.js"></script>
 </head><body class="lab"><header class="top"><a href="../../en/index.html" class="brand" aria-label="Momin City home"><svg viewBox="0 0 44 32" class="logo" aria-hidden="true"><path fill="currentColor" d="M0 30 12 2h8l2 13L32 2h9l2 28H33l-.5-15L21 30h-5l-2-15-6 15Z"/></svg><span>Momin City</span></a>
     <nav class="insideNav"><a href="../../en/career/index.html" >Server Room</a><a href="../../en/lab/index.html" aria-current="page">Lab</a><a href="../../en/studio/index.html" >Studio</a><a class="road-link" href="../../en/roadmap/index.html#lab/maker" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5q0-3 7-3t7 3v11q0 2-2 2H7q-2 0-2-2zM5 11h14M12 5v6M6 5h12M9 14h.1M15 14h.1M8 18l-3 4m11-4 3 4M7 21h10"/></svg>Roadmap</a></nav>
     <a class="lang" href="../../lab/index.html" lang="ko" hreflang="ko" aria-label="KO · 한국어로 전환"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>KO</a></header><main><div class="intro"><div><div class="tag">02    /    DEVELOPER LAB    /    Momin Kang</div><h1>I test my<br><em>AI tools.</em></h1><p>Was my verification harness worth eight months of work? I compared cost and review scores across four setups for the same app.</p>
-   <div class="links"><a href="https://github.com/kangmomin/harness-plugins" target="_blank" rel="noopener noreferrer">harness-plugins<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://velog.io/@koldin108902/posts" target="_blank" rel="noopener noreferrer">Velog<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div><div class="instrument" data-switch><div class="figureTop"><div class="tag">RUN 02   /   2026.11.29</div><span>SONNET · N = 3</span></div>
+   <div class="links"><a class="field-link" href="#workflow">Compare 51 real PRs <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><a href="https://github.com/kangmomin/harness-plugins" target="_blank" rel="noopener noreferrer">harness-plugins<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://velog.io/@koldin108902/posts" target="_blank" rel="noopener noreferrer">Velog<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div><div class="instrument" data-switch><div class="figureTop"><div class="tag">RUN 02   /   2026.11.29</div><span>SONNET · N = 3</span></div>
    <div class="choice"><button aria-pressed="false" data-select="0">Baseline</button><button aria-pressed="true" data-select="1">Harness</button><button aria-pressed="false" data-select="2">Skills</button><button aria-pressed="false" data-select="3">Both</button></div>
    <div aria-live="polite"><div data-panel="0" hidden>
    <div class="readout"><span>Median cost</span><strong>$1.08</strong><b>1.0×</b></div>
@@ -40,6 +41,150 @@
    <p class="note">Meeting room app · 3 runs per setup · CLI estimate vs baseline</p></div></div>
    <dl class="summary"><div><dt>Claude Code sessions logged</dt><dd>1,656</dd></div><div><dt>Harness commits · all branches</dt><dd>487</dd></div><div><dt>Blind review · harness only</dt><dd>4.00 / 5</dd></div></dl>
    <p class="note dataDate">Session cache from Dec 23, 2025 to Nov 17, 2026. May was recorded as zero. Commits cover Apr 3 to Dec 10, 2026.</p>
+   <section id="workflow" aria-labelledby="workflow-title">
+    <div class="sectionHead">
+      <div class="tag">FIELD STUDY &nbsp; / &nbsp; 2026.11.18 — 12.10</div>
+      <h2 id="workflow-title">51 PRs across harness versions</h2>
+    </div>
+    <p class="pr-lead">From 0.25.x to 0.29–0.30, median cost per PR rose <b>from $12.7 to $41.3</b>. PRs with failing CI tests dropped <b>from 4 of 8 to 0 of 18</b>.</p>
+    <div class="pr-pair">
+      <div class="pr-plot" data-switch="effort">
+    <div class="pr-controls" role="group" aria-label="Resource metric">
+      <button data-effort="cost" aria-pressed="true">Cost</button><button data-effort="minutes" aria-pressed="false">Time</button><button data-effort="tokens" aria-pressed="false">Tokens</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+    <figure data-panel="cost" >
+      <figcaption>Median cost per PR</figcaption>
+      <dl class="pr-columns"><div>
+        <dt>≤0.24</dt>
+        <dd><span style="--fill:59.4%"><b>$29.7</b></span></dd>
+      </div><div>
+        <dt>0.25.x</dt>
+        <dd><span style="--fill:25.4%"><b>$12.7</b></span></dd>
+      </div><div>
+        <dt>0.27–0.28</dt>
+        <dd><span style="--fill:79.4%"><b>$39.7</b></span></dd>
+      </div><div>
+        <dt>0.29–0.30</dt>
+        <dd><span style="--fill:82.6%"><b>$41.3</b></span></dd>
+      </div></dl>
+      <p class="note">I split each session’s cost equally among the PRs it produced.</p>
+    </figure><figure data-panel="minutes" hidden>
+      <figcaption>Median active time</figcaption>
+      <dl class="pr-columns"><div>
+        <dt>≤0.24</dt>
+        <dd><span style="--fill:65%"><b>65 min</b></span></dd>
+      </div><div>
+        <dt>0.25.x</dt>
+        <dd><span style="--fill:51%"><b>51 min</b></span></dd>
+      </div><div>
+        <dt>0.27–0.28</dt>
+        <dd><span style="--fill:88%"><b>88 min</b></span></dd>
+      </div><div>
+        <dt>0.29–0.30</dt>
+        <dd><span style="--fill:60%"><b>60 min</b></span></dd>
+      </div></dl>
+      <p class="note">Median active time fell by 28 minutes between 0.27–0.28 and 0.29–0.30.</p>
+    </figure><figure data-panel="tokens" hidden>
+      <figcaption>Median tokens per PR</figcaption>
+      <dl class="pr-columns"><div>
+        <dt>≤0.24</dt>
+        <dd><span style="--fill:52.5%"><b>63M</b></span></dd>
+      </div><div>
+        <dt>0.25.x</dt>
+        <dd><span style="--fill:25%"><b>30M</b></span></dd>
+      </div><div>
+        <dt>0.27–0.28</dt>
+        <dd><span style="--fill:68.33333333333333%"><b>82M</b></span></dd>
+      </div><div>
+        <dt>0.29–0.30</dt>
+        <dd><span style="--fill:84.16666666666667%"><b>101M</b></span></dd>
+      </div></dl>
+      <p class="note">One M represents a million tokens. The median reached 101 million in 0.29–0.30.</p>
+    </figure>
+    </div></div>
+      <div class="pr-plot" data-switch="outcome">
+    <div class="pr-controls" role="group" aria-label="PR outcome metric">
+      <button data-outcome="ci" aria-pressed="true">CI failures</button><button data-outcome="fix" aria-pressed="false">Fixes</button><button data-outcome="merged" aria-pressed="false">Merged</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+    <figure data-panel="ci" >
+      <figcaption>PRs with failing CI tests</figcaption>
+      <dl class="pr-columns"><div>
+        <dt>≤0.24</dt>
+        <dd><span style="--fill:36%"><b>36%</b></span></dd>
+      </div><div>
+        <dt>0.25.x</dt>
+        <dd><span style="--fill:50%"><b>50%</b></span></dd>
+      </div><div>
+        <dt>0.27–0.28</dt>
+        <dd><span style="--fill:8%"><b>8%</b></span></dd>
+      </div><div>
+        <dt>0.29–0.30</dt>
+        <dd><span style="--fill:0%"><b>0%</b></span></dd>
+      </div></dl>
+      <p class="note">The report uses 18 PRs for CI failures in 0.29–0.30, out of 19 PRs overall.</p>
+    </figure><figure data-panel="fix" hidden>
+      <figcaption>PRs with follow-up fixes</figcaption>
+      <dl class="pr-columns"><div>
+        <dt>≤0.24</dt>
+        <dd><span style="--fill:27%"><b>27%</b></span></dd>
+      </div><div>
+        <dt>0.25.x</dt>
+        <dd><span style="--fill:0%"><b>0%</b></span></dd>
+      </div><div>
+        <dt>0.27–0.28</dt>
+        <dd><span style="--fill:77%"><b>77%</b></span></dd>
+      </div><div>
+        <dt>0.29–0.30</dt>
+        <dd><span style="--fill:5%"><b>5%</b></span></dd>
+      </div></dl>
+      <p class="note">This counts PRs with a Fix commit after opening. The 0.27–0.28 group included a multi-step migration.</p>
+    </figure><figure data-panel="merged" hidden>
+      <figcaption>Merged PRs</figcaption>
+      <dl class="pr-columns"><div>
+        <dt>≤0.24</dt>
+        <dd><span style="--fill:64%"><b>64%</b></span></dd>
+      </div><div>
+        <dt>0.25.x</dt>
+        <dd><span style="--fill:62%"><b>62%</b></span></dd>
+      </div><div>
+        <dt>0.27–0.28</dt>
+        <dd><span style="--fill:92%"><b>92%</b></span></dd>
+      </div><div>
+        <dt>0.29–0.30</dt>
+        <dd><span style="--fill:100%"><b>100%</b></span></dd>
+      </div></dl>
+      <p class="note">Some PRs were closed and reopened under new branch names, which affects the merge rate.</p>
+    </figure>
+    </div></div>
+    </div>
+    <p class="pr-limit">Each group had 8 to 19 PRs and a different mix of tasks. These observations cannot isolate the effect of the harness updates.</p>
+    <details id="workflow-data">
+      <summary><strong>Version breakdown and methods</strong><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+      <div class="pr-evidence">
+        <div>
+        <table aria-describedby="ci-sample">
+          <caption>Backend PRs using the workflow</caption>
+          <thead><tr><th scope="col">Version</th><th scope="col">≤0.24</th><th scope="col">0.25.x</th><th scope="col">0.27–<wbr>0.28</th><th scope="col">0.29–<wbr>0.30</th></tr></thead>
+          <tbody><tr><th scope="row">Total PRs</th><td>11</td><td>8</td><td>13</td><td>19</td></tr><tr><th scope="row">Lines changed</th><td>1,484</td><td>1,129</td><td>1,298</td><td>876</td></tr><tr><th scope="row">Cost</th><td>$29.7</td><td>$12.7</td><td>$39.7</td><td>$41.3</td></tr><tr><th scope="row">Time</th><td>65 min</td><td>51 min</td><td>88 min</td><td>60 min</td></tr><tr><th scope="row">Tokens</th><td>63M</td><td>30M</td><td>82M</td><td>101M</td></tr><tr><th scope="row">Cost per 100 lines</th><td>$1.99</td><td>$1.37</td><td>$2.17</td><td>$3.65</td></tr><tr><th scope="row">CI failures</th><td>36%</td><td>50%</td><td>8%</td><td>0%</td></tr><tr><th scope="row">Fixes</th><td>27%</td><td>0%</td><td>77%</td><td>5%</td></tr><tr><th scope="row">Merged</th><td>64%</td><td>62%</td><td>92%</td><td>100%</td></tr></tbody>
+        </table>
+        <p id="ci-sample" class="note">The 0.29–0.30 group has 19 PRs in total. The report’s CI summary records 0 failures in 18 PRs.</p>
+        </div>
+        <div class="pr-method">
+          <h3>What changed</h3>
+          <p>I added a lightweight path in 0.25.x and convention checks and verification steps in 0.27–0.28. In 0.29–0.30 I capped loops at three passes, corrected end-to-end test reporting and added a check for assumptions before pushing.</p>
+          <h3>How I counted</h3>
+          <p>I matched workflow sessions to PRs targeting the development branch of one backend repository. I assigned each PR the most frequent common plugin version in its session on the day it opened.</p>
+          <p>Lines changed, cost, active time and tokens are medians across PRs. Cost per 100 lines and percentages come directly from the report. Fixes count PRs with a Fix commit after opening. I excluded 0.31.0 because it had only four PRs.</p>
+        </div>
+      </div>
+    </details>
+    <div class="pr-usage">
+      <div><h3>Usage across all repositories</h3><span>2026.11.16 — 12.14</span></div>
+      <dl><div><dt>Cost</dt><dd>$5,620</dd></div><div><dt>Tokens</dt><dd>11.6B</dd></div><div><dt>Sessions</dt><dd>277</dd></div><div><dt>Commits</dt><dd>828</dd></div></dl>
+    </div>
+  </section>
    <section id="experiments"><div class="sectionHead"><div class="tag">01 / EXPERIMENTS</div><h2>Experiments</h2></div><div class="sectionBody"><div class="studies">
     <div class="subjects" role="group" aria-label="Filter by topic">
     <button data-topic="all" aria-pressed="true">All <small>9</small></button><button data-topic="ai" aria-pressed="false">AI <small>3</small></button><button data-topic="vision" aria-pressed="false">Vision <small>1</small></button><button data-topic="engine" aria-pressed="false">Performance <small>3</small></button><button data-topic="ops" aria-pressed="false">Operations <small>2</small></button>

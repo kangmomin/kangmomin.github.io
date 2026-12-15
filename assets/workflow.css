@@ -1,0 +1,85 @@
+/* Both plots share the release order, but use their own units and scale. */
+.lab .intro .links{flex-wrap:wrap;gap:16px 24px}
+.field-link{display:inline-flex;align-items:center;gap:7px;border-bottom:1px solid;padding-block:5px}
+.field-link:hover{color:var(--ink)}
+#workflow,#workflow-data{scroll-margin-top:26px}
+#workflow{display:block;padding-bottom:clamp(38px,4.8vw,68px)}
+#workflow .sectionHead{margin-bottom:0}
+#workflow h2{margin-top:10px}
+#workflow h3,#workflow caption{font:650 20px/1.4 var(--display);letter-spacing:-.025em;text-align:left}
+.pr-lead,.pr-limit,.pr-method p{color:var(--muted);line-height:1.7;text-wrap:pretty}
+.pr-lead{font-size:clamp(16px,1.38vw,20px);margin:14px 0 26px;text-wrap:balance}
+.pr-lead b{font-weight:620;color:var(--ink)}
+.pr-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,24px)}
+.pr-plot{--signal:var(--accent);min-width:0;padding:clamp(18px,2vw,30px);border:1px solid var(--rule);border-radius:16px;background:linear-gradient(165deg,#1d2522,#161b19)}
+.pr-plot[data-switch=outcome]{--signal:#ffb58b}
+.pr-controls{display:flex;border-bottom:1px solid var(--rule);gap:5px}
+.pr-controls button{flex:1;position:relative;min-height:44px;font:620 16px var(--display);color:var(--muted);padding-bottom:10px}
+.pr-controls button[aria-pressed=true],.pr-controls button:hover{color:var(--signal)}
+.pr-controls button[aria-pressed=true]:after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:currentColor}
+.pr-plot figcaption{font-weight:630;letter-spacing:-.02em;font-size:17px;line-height:1.45;margin:22px 0 0}
+.pr-plot figcaption:before{content:'';display:inline-block;width:8px;height:8px;margin:0 9px 2px 0;background:var(--signal)}
+.pr-columns{--height:clamp(126px,11vw,168px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:35px 0 14px}
+.pr-columns div{display:flex;flex-direction:column-reverse;align-items:center;gap:8px}
+.pr-columns dt{font:500 clamp(12px,1.06vw,15px) var(--mono);color:var(--muted);white-space:nowrap;letter-spacing:-.04em}
+.pr-columns dd{display:flex;align-items:end;justify-content:center;height:var(--height);width:100%;border-bottom:1px solid #68796f;background:linear-gradient(180deg,#acbfb01d 1px,transparent 1px) 0 0 / 100% 25%}
+.pr-columns span{width:52%;height:var(--fill);position:relative;display:flex;justify-content:center;color:var(--signal);font:500 clamp(15px,1.56vw,22px) var(--mono),var(--sans);letter-spacing:-.055em;background:repeating-linear-gradient(0deg,#10151455 0 1px,transparent 1px 5px),linear-gradient(0deg,transparent -60%,var(--signal));box-shadow:inset 0 2px var(--signal)}
+.pr-columns b{position:absolute;bottom:calc(100% + 5px);font-weight:inherit;white-space:nowrap}
+.pr-plot .note{margin-top:18px}
+.pr-limit{margin:19px 0;font-size:16px}
+#workflow-data summary{display:flex;justify-content:space-between;gap:18px;padding:19px 0}
+#workflow-data summary strong{font-size:19px}
+#workflow-data summary .icon{color:var(--accent)}
+.pr-evidence{display:grid;grid-template-columns:1.12fr 1fr;gap:4%;padding:10px 0 34px;align-items:start}
+.pr-evidence table{width:100%;border-collapse:collapse;text-align:right;font:500 14px var(--mono),var(--sans);letter-spacing:-.02em}
+.pr-evidence caption{margin-bottom:14px}
+#ci-sample{margin-top:14px}
+.pr-evidence :is(td,th){padding:10px 4px;border-bottom:1px solid var(--rule);font-weight:500}
+.pr-evidence th:first-child{text-align:left;padding-left:0}
+.pr-evidence thead th{color:var(--accent);white-space:nowrap}
+.pr-evidence tbody th{font-family:var(--sans);color:var(--muted)}
+.pr-method p{margin-top:9px}
+.pr-method h3:not(:first-child){margin-top:20px}
+.pr-usage{display:grid;align-items:center;grid-template-columns:minmax(215px,1.4fr) 4fr;border-top:1px solid var(--rule);padding-top:30px;gap:16px}
+.pr-usage span{font:500 13px var(--mono);color:var(--muted)}
+.pr-usage dl{display:grid;grid-template-columns:repeat(4,1fr)}
+.pr-usage dl div{border-left:1px solid var(--rule);padding-left:clamp(15px,2.6vw,42px)}
+.pr-usage dd{font:500 clamp(22px,2vw,30px) var(--mono),var(--sans);letter-spacing:-.045em}
+.pr-usage dt{color:var(--muted);font-size:15px}
+@media(max-width:1080px){
+ .pr-evidence{grid-template-columns:auto;gap:24px}
+ .pr-columns dt{font-size:11px}
+ .pr-controls button{font-size:14px}
+ .pr-usage{grid-template-columns:auto;gap:20px}
+ .pr-usage dl div:first-child{padding-left:0;border-left:0}
+}
+@media(max-width:780px){
+ .pr-pair{grid-template-columns:minmax(0,1fr)}
+ .pr-columns dt{font-size:13px}
+ .pr-columns span{font-size:18px;max-width:72px}
+ .pr-controls button{font-size:15px}
+ .pr-evidence table{font-size:13px}
+ .pr-plot figcaption{font-size:16px;margin-top:17px}
+}
+@media(max-width:560px){
+ .lab .intro .links{gap:12px 20px}
+ .field-link{margin-right:30%}
+ .pr-limit,.pr-method p{font-size:15px}
+ .pr-usage dl{grid-template-columns:1fr 1fr;row-gap:16px}
+ .pr-usage dl div:nth-child(odd){border:none;padding-left:0}
+ .pr-usage dt{font-size:14px}
+ .pr-evidence :is(th,td){padding:9px 2px}
+ .pr-evidence table{font-size:clamp(12px,3.25vw,14px);table-layout:fixed}
+ .pr-evidence thead th{white-space:normal;letter-spacing:-.04em}
+ .pr-evidence th:first-child{width:25%}
+ .pr-columns dt{font-size:clamp(10px,2.85vw,13px)}
+ .pr-columns span{font-size:16px}
+ .pr-plot{padding:16px}
+ .pr-lead{margin-bottom:20px}
+}
+@media(max-width:380px){
+ .pr-plot{padding-inline:11px}
+ .pr-controls button{font-size:13px}
+ .pr-columns span{font-size:14px}
+ .pr-evidence table{font-size:11.5px}
+}

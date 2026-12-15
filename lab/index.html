@@ -6,11 +6,12 @@
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/inside.css">
 <link rel="stylesheet" href="../assets/railway.css">
+<link rel="stylesheet" href="../assets/workflow.css">
 <script defer src="../assets/inside.js"></script>
 </head><body class="lab"><header class="top"><a href="../index.html" class="brand" aria-label="Momin City 포트폴리오 홈"><svg viewBox="0 0 44 32" class="logo" aria-hidden="true"><path fill="currentColor" d="M0 30 12 2h8l2 13L32 2h9l2 28H33l-.5-15L21 30h-5l-2-15-6 15Z"/></svg><span>Momin City</span></a>
     <nav class="insideNav"><a href="../career/index.html" >서버실</a><a href="../lab/index.html" aria-current="page">연구실</a><a href="../studio/index.html" >스튜디오</a><a class="road-link" href="../roadmap/index.html#lab/maker" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5q0-3 7-3t7 3v11q0 2-2 2H7q-2 0-2-2zM5 11h14M12 5v6M6 5h12M9 14h.1M15 14h.1M8 18l-3 4m11-4 3 4M7 21h10"/></svg>로드맵</a></nav>
     <a class="lang" href="../en/lab/index.html" lang="en" hreflang="en" aria-label="EN · Switch to English"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>EN</a></header><main><div class="intro"><div><div class="tag">02    /    DEVELOPER LAB    /    강모민</div><h1>AI 도구도<br><em>실험합니다.</em></h1><p>8개월 동안 만든 검증 도구가 제값을 할까요? 같은 앱을 네 가지 조건으로 만들어 비용과 리뷰 결과를 비교했습니다.</p>
-   <div class="links"><a href="https://github.com/kangmomin/harness-plugins" target="_blank" rel="noopener noreferrer">harness-plugins<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://velog.io/@koldin108902/posts" target="_blank" rel="noopener noreferrer">Velog<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div><div class="instrument" data-switch><div class="figureTop"><div class="tag">RUN 02   /   2026.11.29</div><span>SONNET · N = 3</span></div>
+   <div class="links"><a class="field-link" href="#workflow">실제 PR 51건 비교 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><a href="https://github.com/kangmomin/harness-plugins" target="_blank" rel="noopener noreferrer">harness-plugins<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://velog.io/@koldin108902/posts" target="_blank" rel="noopener noreferrer">Velog<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div><div class="instrument" data-switch><div class="figureTop"><div class="tag">RUN 02   /   2026.11.29</div><span>SONNET · N = 3</span></div>
    <div class="choice"><button aria-pressed="false" data-select="0">기본</button><button aria-pressed="true" data-select="1">하네스</button><button aria-pressed="false" data-select="2">스킬</button><button aria-pressed="false" data-select="3">하네스 + 스킬</button></div>
    <div aria-live="polite"><div data-panel="0" hidden>
    <div class="readout"><span>비용 중앙값</span><strong>$1.08</strong><b>1.0×</b></div>
@@ -40,6 +41,150 @@
    <p class="note">회의실 예약 앱 · 조건당 3회 · 기본 조건 대비 CLI 추정 비용</p></div></div>
    <dl class="summary"><div><dt>Claude Code 세션 · 기록 기준</dt><dd>1,656회</dd></div><div><dt>하네스 커밋 · 전체 브랜치</dt><dd>487</dd></div><div><dt>하네스 단독 블라인드 리뷰</dt><dd>4.00 / 5</dd></div></dl>
    <p class="note dataDate">세션은 2025.12.23~2026.11.17 캐시 기준입니다. 5월 기록은 0으로 남아 있습니다. 커밋은 2026.04.03~12.10 집계입니다.</p>
+   <section id="workflow" aria-labelledby="workflow-title">
+    <div class="sectionHead">
+      <div class="tag">FIELD STUDY &nbsp; / &nbsp; 2026.11.18 — 12.10</div>
+      <h2 id="workflow-title">하네스 버전별 PR 51건 비교</h2>
+    </div>
+    <p class="pr-lead">0.25.x에서 0.29–0.30으로 넘어가며 PR당 비용 중앙값은 <b>$12.7에서 $41.3</b>로 올랐습니다. CI 테스트가 실패한 PR은 <b>8건 중 4건에서 18건 중 0건</b>으로 줄었습니다.</p>
+    <div class="pr-pair">
+      <div class="pr-plot" data-switch="effort">
+    <div class="pr-controls" role="group" aria-label="투입 지표">
+      <button data-effort="cost" aria-pressed="true">비용</button><button data-effort="minutes" aria-pressed="false">시간</button><button data-effort="tokens" aria-pressed="false">토큰</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+    <figure data-panel="cost" >
+      <figcaption>PR당 비용 중앙값</figcaption>
+      <dl class="pr-columns"><div>
+        <dt>≤0.24</dt>
+        <dd><span style="--fill:59.4%"><b>$29.7</b></span></dd>
+      </div><div>
+        <dt>0.25.x</dt>
+        <dd><span style="--fill:25.4%"><b>$12.7</b></span></dd>
+      </div><div>
+        <dt>0.27–0.28</dt>
+        <dd><span style="--fill:79.4%"><b>$39.7</b></span></dd>
+      </div><div>
+        <dt>0.29–0.30</dt>
+        <dd><span style="--fill:82.6%"><b>$41.3</b></span></dd>
+      </div></dl>
+      <p class="note">세션 비용을 해당 세션에서 만든 PR 수로 나눴습니다.</p>
+    </figure><figure data-panel="minutes" hidden>
+      <figcaption>활동 시간 중앙값</figcaption>
+      <dl class="pr-columns"><div>
+        <dt>≤0.24</dt>
+        <dd><span style="--fill:65%"><b>65분</b></span></dd>
+      </div><div>
+        <dt>0.25.x</dt>
+        <dd><span style="--fill:51%"><b>51분</b></span></dd>
+      </div><div>
+        <dt>0.27–0.28</dt>
+        <dd><span style="--fill:88%"><b>88분</b></span></dd>
+      </div><div>
+        <dt>0.29–0.30</dt>
+        <dd><span style="--fill:60%"><b>60분</b></span></dd>
+      </div></dl>
+      <p class="note">0.27–0.28에서 0.29–0.30으로 넘어가며 활동 시간 중앙값은 28분 줄었습니다.</p>
+    </figure><figure data-panel="tokens" hidden>
+      <figcaption>토큰 수 중앙값</figcaption>
+      <dl class="pr-columns"><div>
+        <dt>≤0.24</dt>
+        <dd><span style="--fill:52.5%"><b>63M</b></span></dd>
+      </div><div>
+        <dt>0.25.x</dt>
+        <dd><span style="--fill:25%"><b>30M</b></span></dd>
+      </div><div>
+        <dt>0.27–0.28</dt>
+        <dd><span style="--fill:68.33333333333333%"><b>82M</b></span></dd>
+      </div><div>
+        <dt>0.29–0.30</dt>
+        <dd><span style="--fill:84.16666666666667%"><b>101M</b></span></dd>
+      </div></dl>
+      <p class="note">1M은 100만 토큰입니다. 0.29–0.30의 중앙값은 1억 100만 토큰입니다.</p>
+    </figure>
+    </div></div>
+      <div class="pr-plot" data-switch="outcome">
+    <div class="pr-controls" role="group" aria-label="PR 결과 지표">
+      <button data-outcome="ci" aria-pressed="true">CI 실패</button><button data-outcome="fix" aria-pressed="false">추가 수정</button><button data-outcome="merged" aria-pressed="false">머지</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+    <figure data-panel="ci" >
+      <figcaption>CI 테스트가 실패한 PR</figcaption>
+      <dl class="pr-columns"><div>
+        <dt>≤0.24</dt>
+        <dd><span style="--fill:36%"><b>36%</b></span></dd>
+      </div><div>
+        <dt>0.25.x</dt>
+        <dd><span style="--fill:50%"><b>50%</b></span></dd>
+      </div><div>
+        <dt>0.27–0.28</dt>
+        <dd><span style="--fill:8%"><b>8%</b></span></dd>
+      </div><div>
+        <dt>0.29–0.30</dt>
+        <dd><span style="--fill:0%"><b>0%</b></span></dd>
+      </div></dl>
+      <p class="note">0.29–0.30의 PR은 19건이고, 분석지에서 CI 실패를 집계한 분모는 18건입니다.</p>
+    </figure><figure data-panel="fix" hidden>
+      <figcaption>PR을 연 뒤 수정 커밋을 추가한 비율</figcaption>
+      <dl class="pr-columns"><div>
+        <dt>≤0.24</dt>
+        <dd><span style="--fill:27%"><b>27%</b></span></dd>
+      </div><div>
+        <dt>0.25.x</dt>
+        <dd><span style="--fill:0%"><b>0%</b></span></dd>
+      </div><div>
+        <dt>0.27–0.28</dt>
+        <dd><span style="--fill:77%"><b>77%</b></span></dd>
+      </div><div>
+        <dt>0.29–0.30</dt>
+        <dd><span style="--fill:5%"><b>5%</b></span></dd>
+      </div></dl>
+      <p class="note">PR을 연 뒤 Fix 커밋을 추가한 비율입니다. 0.27–0.28에는 연속된 마이그레이션 작업이 있었습니다.</p>
+    </figure><figure data-panel="merged" hidden>
+      <figcaption>머지된 PR</figcaption>
+      <dl class="pr-columns"><div>
+        <dt>≤0.24</dt>
+        <dd><span style="--fill:64%"><b>64%</b></span></dd>
+      </div><div>
+        <dt>0.25.x</dt>
+        <dd><span style="--fill:62%"><b>62%</b></span></dd>
+      </div><div>
+        <dt>0.27–0.28</dt>
+        <dd><span style="--fill:92%"><b>92%</b></span></dd>
+      </div><div>
+        <dt>0.29–0.30</dt>
+        <dd><span style="--fill:100%"><b>100%</b></span></dd>
+      </div></dl>
+      <p class="note">브랜치 이름 규칙 때문에 닫고 다시 만든 PR도 있어 머지율만으로 품질을 판단하기 어렵습니다.</p>
+    </figure>
+    </div></div>
+    </div>
+    <p class="pr-limit">버전 구간마다 작업 종류가 달랐고 표본도 8~19건이었습니다. 이 차이가 하네스 업데이트 때문인지는 따로 확인해야 합니다.</p>
+    <details id="workflow-data">
+      <summary><strong>버전별 수치와 측정 방법</strong><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+      <div class="pr-evidence">
+        <div>
+        <table aria-describedby="ci-sample">
+          <caption>워크플로를 사용한 백엔드 PR</caption>
+          <thead><tr><th scope="col">버전</th><th scope="col">≤0.24</th><th scope="col">0.25.x</th><th scope="col">0.27–<wbr>0.28</th><th scope="col">0.29–<wbr>0.30</th></tr></thead>
+          <tbody><tr><th scope="row">전체 PR 수</th><td>11</td><td>8</td><td>13</td><td>19</td></tr><tr><th scope="row">변경 줄 수</th><td>1,484</td><td>1,129</td><td>1,298</td><td>876</td></tr><tr><th scope="row">비용</th><td>$29.7</td><td>$12.7</td><td>$39.7</td><td>$41.3</td></tr><tr><th scope="row">시간</th><td>65분</td><td>51분</td><td>88분</td><td>60분</td></tr><tr><th scope="row">토큰</th><td>63M</td><td>30M</td><td>82M</td><td>101M</td></tr><tr><th scope="row">100줄당 비용</th><td>$1.99</td><td>$1.37</td><td>$2.17</td><td>$3.65</td></tr><tr><th scope="row">CI 실패</th><td>36%</td><td>50%</td><td>8%</td><td>0%</td></tr><tr><th scope="row">추가 수정</th><td>27%</td><td>0%</td><td>77%</td><td>5%</td></tr><tr><th scope="row">머지</th><td>64%</td><td>62%</td><td>92%</td><td>100%</td></tr></tbody>
+        </table>
+        <p id="ci-sample" class="note">0.29–0.30의 전체 PR은 19건입니다. CI 실패는 분석지 요약에 따라 18건 중 0건으로 표시했습니다.</p>
+        </div>
+        <div class="pr-method">
+          <h3>무엇을 바꿨나</h3>
+          <p>0.25.x에서 가벼운 작업 경로를 만들고, 0.27–0.28에서 코드 규칙 검사와 검증 단계를 추가했습니다. 0.29–0.30에서는 반복을 세 번으로 제한하고 E2E 결과 집계를 고쳤습니다. 푸시 전에 작업의 전제도 확인하도록 했습니다.</p>
+          <h3>어떻게 집계했나</h3>
+          <p>백엔드 저장소 한 곳에서 워크플로를 실행해 만든 개발 브랜치 PR과 세션 기록을 연결했습니다. PR을 만든 날 해당 세션에서 가장 자주 등장한 공통 플러그인 버전으로 분류했습니다.</p>
+          <p>변경 줄 수와 비용, 활동 시간, 토큰은 PR별 값의 중앙값입니다. 100줄당 비용과 비율은 분석지의 집계값을 썼습니다. 추가 수정은 PR을 연 뒤 Fix 커밋이 붙은 경우입니다. 0.31.0은 PR이 4건이라 비교에서 뺐습니다.</p>
+        </div>
+      </div>
+    </details>
+    <div class="pr-usage">
+      <div><h3>전체 저장소 사용량</h3><span>2026.11.16 — 12.14</span></div>
+      <dl><div><dt>비용</dt><dd>$5,620</dd></div><div><dt>토큰</dt><dd>116억</dd></div><div><dt>세션</dt><dd>277</dd></div><div><dt>커밋</dt><dd>828</dd></div></dl>
+    </div>
+  </section>
    <section id="experiments"><div class="sectionHead"><div class="tag">01 / EXPERIMENTS</div><h2>실험과 개선 기록</h2></div><div class="sectionBody"><div class="studies">
     <div class="subjects" role="group" aria-label="기록 분야">
     <button data-topic="all" aria-pressed="true">전체 <small>9</small></button><button data-topic="ai" aria-pressed="false">AI <small>3</small></button><button data-topic="vision" aria-pressed="false">이미지 <small>1</small></button><button data-topic="engine" aria-pressed="false">성능 <small>3</small></button><button data-topic="ops" aria-pressed="false">운영 <small>2</small></button>
