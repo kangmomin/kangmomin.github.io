@@ -38,6 +38,11 @@ const test=async(language,route)=>{
   await p.waitForTimeout(200)
   assert.equal(await p.locator('html').getAttribute('lang'),language||'ko')
   assert.equal(await p.locator('h1').count(),1)
+  assert((await p.title()).includes('kangmomin'))
+  assert.equal(await p.locator('.top .brand span').textContent(),'kangmomin')
+  assert.doesNotMatch(await p.locator('body').innerText(),/momin[ -]city/i)
+  if(!route)assert.equal(await p.locator('h1').innerText(),'kangmomin.')
+  if(route==='roadmap')assert.equal(await p.locator('a[href="https://github.com/kangmomin/kangmomin.github.io"]').count(),1)
   for(const href of await p.locator('a[href],link[href],script[src]').evaluateAll(els=>els.map(e=>e.href||e.src))){
     if(href.startsWith('file:')){
       assert(fs.existsSync(fileURLToPath(href)),href)
@@ -135,6 +140,7 @@ const test=async(language,route)=>{
     await p.setViewportSize({width,height})
     const sw=await p.evaluate(()=>document.documentElement.scrollWidth)
     assert(sw<=width+1,addr+' '+width+' scroll '+sw)
+    assert(await p.locator('.lang').evaluate(a=>a.offsetHeight<=40),'Language link wraps at '+width)
     if(route==='lab'){
       const widths=await p.locator('#workflow table').evaluate(el=>[el.scrollWidth,el.parentElement.clientWidth])
       assert(widths[0]<=widths[1]+1,'PR comparison table at '+width)
@@ -183,6 +189,15 @@ try{
  for(const l of ['','en'])for(const route of ['roadmap','career','lab','studio','resume',''])await test(l,route)
  const p=await browser.newPage()
  await p.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...a){return k.startsWith('webgl')?null:get.call(this,k,...a)}})
+ for(const lang of ['','en'])for(const route of ['','roadmap','lab','studio','resume','career']){
+   const state=route==='roadmap'?'#lab/now':route==='lab'?'?effort=minutes&outcome=fix#workflow-data':'?ref=portfolio'
+   const dest=pathToFileURL(path.join(root,lang,route,'index.html')).href+state
+   await p.goto(pathToFileURL(path.join(root,'momin-city',lang,route,'index.html')).href+state,{waitUntil:'commit'})
+   await p.waitForURL(dest)
+   if(route==='roadmap')assert.equal(await p.locator('.rail [aria-current]').getAttribute('data-stop'),'now')
+   if(route==='lab')await p.waitForSelector('#workflow-data[open]')
+ }
+ console.log('12 previous addresses OK')
  await p.goto(pathToFileURL(path.join(root,'index.html')).href)
  await p.waitForSelector('.fallback')
  await p.locator('.shortcuts a').nth(2).click()

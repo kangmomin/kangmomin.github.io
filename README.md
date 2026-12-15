@@ -1,26 +1,26 @@
-# Momin City
+# kangmomin
 
 Go 백엔드 개발자 강모민의 한국어·영어 포트폴리오입니다. 3D 도시의 서버실에서는 PostgreSQL 성능 개선 전후를 비교하고, 연구실에서는 AI 개발 도구의 실험 결과를 살펴볼 수 있습니다. 스튜디오에는 협업 프로젝트 7건을 모았습니다.
 
-[포트폴리오](https://kangmomin.github.io/momin-city/) · [English](https://kangmomin.github.io/momin-city/en/) · [개발 로드맵](https://kangmomin.github.io/momin-city/roadmap/) · [한국어 이력서 PDF](resume/Momin-Kang-ko.pdf) · [English résumé PDF](resume/Momin-Kang-en.pdf) · [Velog](https://velog.io/@koldin108902/posts)
+[포트폴리오](https://kangmomin.github.io/) · [English](https://kangmomin.github.io/en/) · [개발 로드맵](https://kangmomin.github.io/roadmap/) · [한국어 이력서 PDF](resume/Momin-Kang-ko.pdf) · [English résumé PDF](resume/Momin-Kang-en.pdf) · [Velog](https://velog.io/@koldin108902/posts)
 
-![노을이 지는 Momin City의 서버실과 연구실, 스튜디오](docs/preview.png)
+![노을을 배경으로 한 kangmomin 포트폴리오의 서버실과 연구실, 스튜디오](docs/preview.png)
 
 ## 전철로 따라가는 개발 로드맵
 
 메인의 전철을 누르거나 상단의 로드맵을 선택하세요. 중학교 때 처음 만진 아두이노부터 현재까지 열 개의 역에 네 가지 이야기가 있습니다. 같은 역에서 관점을 바꿀 수 있고 선택한 이야기의 주소를 공유할 수 있습니다.
 
-- [서버실](https://kangmomin.github.io/momin-city/career/#cases)에서 데이터, 운영, 설계에 관한 14건의 문제 해결 기록을 펼쳐 볼 수 있습니다.
-- [연구실](https://kangmomin.github.io/momin-city/lab/#experiments)에는 AI, 이미지 처리, 데이터 전송, SQL 엔진 등 9건의 실험 기록을 모았습니다.
-- [스튜디오](https://kangmomin.github.io/momin-city/studio/#work)에서는 협업 프로젝트 7건을 역할과 분야별로 살펴볼 수 있습니다.
+- [서버실](https://kangmomin.github.io/career/#cases)에서 데이터, 운영, 설계에 관한 14건의 문제 해결 기록을 펼쳐 볼 수 있습니다.
+- [연구실](https://kangmomin.github.io/lab/#experiments)에는 AI, 이미지 처리, 데이터 전송, SQL 엔진 등 9건의 실험 기록을 모았습니다.
+- [스튜디오](https://kangmomin.github.io/studio/#work)에서는 협업 프로젝트 7건을 역할과 분야별로 살펴볼 수 있습니다.
 
 ![연구실 관점으로 본 강의 운영 시기의 로드맵](docs/roadmap.png)
 
 ## 하네스 실험과 실제 PR 비교
 
-[예약 앱 실험](https://kangmomin.github.io/momin-city/lab/#harness)에서는 같은 과제를 네 조건에서 각각 세 번 실행했습니다. [실제 PR 51건 비교](https://kangmomin.github.io/momin-city/lab/#workflow)에서는 2026년 11월 18일부터 12월 10일까지 한 백엔드 저장소의 워크플로 기록을 네 버전 구간으로 나눠 살펴봤습니다.
+[예약 앱 실험](https://kangmomin.github.io/lab/#harness)에서는 같은 과제를 네 조건에서 각각 세 번 실행했습니다. [실제 PR 51건 비교](https://kangmomin.github.io/lab/#workflow)에서는 2026년 11월 18일부터 12월 10일까지 한 백엔드 저장소의 워크플로 기록을 네 버전 구간으로 나눠 살펴봤습니다.
 
-두 그래프에서 비용·시간·토큰과 CI 실패·추가 수정·머지 비율을 각각 선택할 수 있습니다. [측정 방법과 표](https://kangmomin.github.io/momin-city/lab/#workflow-data)에는 버전별 표본 수와 CI 집계 범위를 표시했습니다. 작업 종류와 표본 수가 달라 버전 변경의 효과를 단정하기 어렵습니다. 하단의 전체 저장소 사용량은 11월 16일부터 12월 14일까지 따로 집계했습니다.
+두 그래프에서 비용·시간·토큰과 CI 실패·추가 수정·머지 비율을 각각 선택할 수 있습니다. [측정 방법과 표](https://kangmomin.github.io/lab/#workflow-data)에는 버전별 표본 수와 CI 집계 범위를 표시했습니다. 작업 종류와 표본 수가 달라 버전 변경의 효과를 단정하기 어렵습니다. 하단의 전체 저장소 사용량은 11월 16일부터 12월 14일까지 따로 집계했습니다.
 
 ![하네스 버전별 PR당 비용 중앙값과 CI 실패율 비교](docs/workflow.png)
 
@@ -29,13 +29,15 @@ Go 백엔드 개발자 강모민의 한국어·영어 포트폴리오입니다. 
 Node.js 24와 npm으로 빌드했습니다.
 
 ```sh
-git clone https://github.com/kangmomin/momin-city.git
-cd momin-city
+git clone https://github.com/kangmomin/kangmomin.github.io.git
+cd kangmomin.github.io
 npm ci
 npm run build
 ```
 
 브라우저에서 `dist/index.html`을 엽니다. 도시를 가로로 드래그하거나 좌우 방향키로 회전하고 건물을 선택하세요. 하단의 바로 가기 메뉴로도 이동할 수 있습니다. WebGL을 지원하지 않는 브라우저에서는 정지 이미지와 바로 가기가 표시됩니다.
+
+GitHub Pages는 `gh-pages` 브랜치의 루트에서 배포합니다. 빌드할 때 이전 경로인 `/momin-city/` 아래에도 한영 12개 페이지의 이동 파일을 만듭니다. 이전 링크에 담긴 언어, 비교 조건, 로드맵 역과 상세 기록을 유지하려면 이 파일도 함께 배포하세요.
 
 | 내용 | 한국어 | English |
 | --- | --- | --- |

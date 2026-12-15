@@ -54,14 +54,14 @@ const symbols=[
   'M8 11h48v42H8zM17 23l8 8-8 8m15 0h12M8 18h48'
 ]
 export function railway(ctx){
- const {t,icon}=ctx
+ const {t,icon,brand}=ctx
  const stops=stations(ctx)
  const views={all:t('전체 여정','All stops'),career:t('경력','Career'),lab:t('실험','Lab'),studio:t('협업','Client work')}
  return `<main id="journey" data-view="all">
    <div class="rail-hero">
      ${viaduct()}
      <div class="rail-copy">
-       <div class="line-badge"><b>M</b> MOMIN CITY &nbsp;/&nbsp; LINE 01</div>
+       <div class="line-badge"><b>k</b> ${brand} &nbsp;/&nbsp; LINE 01</div>
        <h1>${t('개발 로드맵','My roadmap')}</h1>
        <p>${t('아두이노를 처음 만진 날부터 지금까지, 열 개의 역을 지나왔습니다.','Ten stops from my first Arduino board to the work I do today.')}</p>
      </div>
@@ -79,7 +79,7 @@ export function railway(ctx){
    </nav>
    <div class="tickets" aria-live="polite" aria-atomic="true">
    ${stops.map((s,i)=>`<article class="ticket" data-station="${s.key}" ${i?'hidden':''}>
-     <div class="stub" aria-hidden="true"><span>MC — ${number(i+1)}</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${symbols[i]}"/></svg><i></i></div>
+     <div class="stub" aria-hidden="true"><span>KM — ${number(i+1)}</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${symbols[i]}"/></svg><i></i></div>
      <div class="story">
      <div class="station-date">${s.when}</div>
      ${Object.entries(views).map(([key,title])=>{

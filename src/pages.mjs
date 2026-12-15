@@ -20,7 +20,8 @@ const icons = {
   down:'M12 4v16m-6-6 6 6 6-6'
 }
 export const icon=key=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[key]}"/></svg>`
-const logo=`<svg viewBox="0 0 44 32" class="logo" aria-hidden="true"><path fill="currentColor" d="M0 30 12 2h8l2 13L32 2h9l2 28H33l-.5-15L21 30h-5l-2-15-6 15Z"/></svg>`
+const brand='kangmomin'
+const logo=`<svg viewBox="0 0 32 32" class="logo" aria-hidden="true"><path fill="currentColor" d="M6 1h7l-2 16L22 9h10L18 20l11 11H19l-9-9-1 9H2Z"/></svg>`
 export const gh='https://github.com/kangmomin', blog='https://velog.io/@koldin108902/posts'
 export const ext=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}${icon('external')}</a>`
 const social=()=>ext(gh,'GitHub')+ext(blog,'Velog')
@@ -34,21 +35,21 @@ export function render(page,en) {
     ['lab','lab',t('연구실','Lab'),t('개발 · 실험','Code & experiments')],
     ['studio','studio',t('스튜디오','Studio'),t('외주 · 협업','Client work')]
   ]
-  const title={roadmap:t('개발 로드맵','My roadmap'),index:'Momin City',career:t('백엔드 개발 경력','Backend engineering'),lab:t('개발 실험실','Engineering lab'),studio:t('협업 스튜디오','Selected work'),resume:t('이력서','Résumé')}[page]
+  const title={roadmap:t('개발 로드맵','My roadmap'),index:t('강모민 · 백엔드 개발자','Momin Kang · Backend Engineer'),career:t('백엔드 개발 경력','Backend engineering'),lab:t('개발 실험실','Engineering lab'),studio:t('협업 스튜디오','Selected work'),resume:t('이력서','Résumé')}[page]
   const description=t('Go 백엔드 개발자 강모민의 경력과 기술 사례, AI 개발 실험, 협업 프로젝트를 소개합니다.','Go backend engineer Momin Kang’s work, technical case studies, experiments with AI and collaborations.')
   const isHome=page==='index'
   const lang=`<a class="lang" href="${link(page,!en)}" lang="${en?'ko':'en'}" hreflang="${en?'ko':'en'}" aria-label="${t('EN · Switch to English','KO · 한국어로 전환')}">${icon('globe')}${t('EN','KO')}</a>`
   const lens=areas.some(([key])=>key===page)?'#'+page+'/maker':''
   const routeLink=`<a class="road-link" href="${link('roadmap')}${lens}" ${page==='roadmap'?'aria-current="page"':''}>${icon('train')}${t('로드맵','Roadmap')}</a>`
-  const header=`<header class="top"><a href="${link()}" class="brand" aria-label="${isHome?name:'Momin City'} ${t('포트폴리오 홈','home')}">${logo}<span>${isHome?name:'Momin City'}</span></a>
+  const header=`<header class="top"><a href="${link()}" class="brand" aria-label="${brand} ${t('포트폴리오 홈','home')}">${logo}<span>${brand}</span></a>
     ${isHome?`${routeLink}<nav class="social">${social()}</nav>`:`<nav class="insideNav">${areas.map(([id,,place])=>`<a href="${link(id)}" ${id===page?'aria-current="page"':''}>${place}</a>`).join('')}${routeLink}</nav>`}
     ${lang}</header>`
-  const footer=`<footer><a class="brand" href="${link()}">${logo} Momin City</a><span>© 2026 ${name}</span><nav>${social()}</nav></footer>`
+  const footer=`<footer><a class="brand" href="${link()}">${logo}${brand}</a><span>© 2026 ${name}</span><nav>${social()}</nav></footer>`
   const main=isHome?`
   <main class="portal">
     <div class="sky" aria-hidden="true">${skyline()}</div>
     <div id="map"><canvas aria-hidden="true"></canvas></div>
-    <div class="hero"><h1>Momin City<span>.</span></h1><p>${t('백엔드 개발자 강모민의 포트폴리오','Momin Kang’s backend engineering portfolio')}</p></div>
+    <div class="hero"><h1>${brand}<span aria-hidden="true">.</span></h1><p>${title}</p></div>
     <div id="pins">${areas.map(([id,ic,label],i)=>`<a class="pin place${i}" href="${link(id)}" data-id="${i}">${icon(ic)}${label}${icon('external')}<i></i></a>`).join('')}</div>
     <div class="dock">
     <nav class="shortcuts" aria-label="${t('목적별 바로 가기','Destinations')}">${areas.map(([id,ic,label,desc],i)=>`<a class="place${i}" href="${link(id)}" data-id="${i}"><span class="index">0${i+1}</span><span class="place"><b>${label}</b><span>${desc}</span></span>${icon('arrow')}</a>`).join('')}</nav>
@@ -57,11 +58,11 @@ export function render(page,en) {
     <button id="prev" aria-label="${t('도시 왼쪽으로 회전','Rotate left')}">${icon('left')}</button>
     <button id="next" aria-label="${t('도시 오른쪽으로 회전','Rotate right')}">${icon('right')}</button>
     <button id="motion" data-stop="${t('움직임 멈추기','Pause motion')}" data-start="${t('움직임 재생','Play motion')}" aria-label="${t('움직임 멈추기','Pause motion')}">${icon('pause')}${icon('play')}</button></div></div></div>
-  </main>` : page==='roadmap'?railway({t,icon,link,ext,gh}):inside({page,en,name,t,link,header,footer,areas,icon,ext,gh,blog,social})
+  </main>` : page==='roadmap'?railway({t,icon,link,ext,gh,brand}):inside({page,en,name,t,link,header,footer,areas,icon,ext,gh,blog,social})
   return `<!doctype html>
 <html lang="${en?'en':'ko'}"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} — ${name}</title><meta name="description" content="${description}">
+<title>${isHome?brand+' — '+title:title+' — '+brand}</title><meta name="description" content="${description}">
 <meta name="theme-color" content="${isHome?'#342853':page==='lab'?'#111514':'#fafafa'}">
 <link rel="icon" href="${root}assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${root}assets/base.css"><link rel="stylesheet" href="${root}assets/${isHome?'city':'inside'}.css">

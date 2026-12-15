@@ -26,9 +26,28 @@ for(const f of ['inside','city']) await build({
  entryPoints:['src/'+f+'.js'],bundle:true,minify:true,format:'iife',target:['es2020'],
  outfile:out+'/assets/'+f+'.js', legalComments:'eof'
 })
-for (const en of [false,true]) for(const page of ['index','career','lab','studio','resume','roadmap']){
-  const dir = out+(en?'/en':'')+(page==='index'?'':'/'+page)
-  fs.mkdirSync(dir,{recursive:true})
-  fs.writeFileSync(dir+'/index.html',render(page,en))
+// Pages does not redirect project URLs after a repository rename.
+function previousAddress(route,en){
+  const target='../'.repeat(route.split('/').length)+route.slice(1)+(route?'/':'')
+  return `<!doctype html>
+<html lang="${en?'en':'ko'}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kangmomin</title><link rel="canonical" href="https://kangmomin.github.io${route}/">
+<script>
+  const url=new URL('${target}'+(location.protocol==='file:'?'index.html':''),location.href)
+  url.search=location.search
+  url.hash=location.hash
+  location.replace(url.href)
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=${target}index.html"></noscript>
+</head><body><a href="${target}index.html">${en?'Open portfolio':'포트폴리오 열기'}</a></body></html>`
 }
-console.log('Built 12 pages in '+out)
+for (const en of [false,true]) for(const page of ['index','career','lab','studio','resume','roadmap']){
+  const route=(en?'/en':'')+(page==='index'?'':'/'+page)
+  const legacy=out+'/momin-city'+route
+  fs.mkdirSync(out+route,{recursive:true})
+  fs.writeFileSync(out+route+'/index.html',render(page,en))
+  fs.mkdirSync(legacy,{recursive:true})
+  fs.writeFileSync(legacy+'/index.html',previousAddress(route,en))
+}
+console.log('Built 12 pages and 12 redirects in '+out)
