@@ -6,6 +6,29 @@ import {pathToFileURL,fileURLToPath} from 'node:url'
 const root=path.resolve(process.argv[2]||'dist')
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 const errors=[],warnings=[],urls=new Set()
+async function checkWorkflow(p,language){
+  await p.locator('.field-link').click()
+  assert.equal(new URL(p.url()).hash,'#workflow')
+  const values=key=>p.locator('#workflow [data-panel="'+key+'"]:visible dd').allTextContents()
+  assert.deepEqual(await values('cost'),['$29.7','$12.7','$39.7','$41.3'])
+  assert.deepEqual(await values('ci'),['36%','50%','8%','0%'])
+  await p.locator('[data-effort=tokens]').click()
+  assert.deepEqual(await values('tokens'),['63M','30M','82M','101M'])
+  await p.locator('[data-outcome=merged]').click()
+  assert.deepEqual(await values('merged'),['64%','62%','92%','100%'])
+  await p.locator('[data-effort=minutes]').press('Enter')
+  await p.locator('[data-outcome=fix]').press('Space')
+  assert.deepEqual(await values('minutes'),[65,51,88,60].map(n=>n+(language?' min':'분')))
+  assert.deepEqual(await values('fix'),['27%','0%','77%','5%'])
+  assert.equal(await p.locator('#workflow [data-panel]:visible').count(),2)
+  assert.equal(await p.locator('#workflow-data[open]').count(),0)
+  await p.locator('#workflow-data summary').click()
+  assert.match(await p.locator('#ci-sample').innerText(),/19.*18/)
+  assert.deepEqual(await p.locator('.pr-evidence tbody tr:first-child td').allTextContents(),['11','8','13','19'])
+  assert.deepEqual(await p.locator('.pr-usage dd').allTextContents(),['$5,620',language?'11.6B':'116억','277','828'])
+  const violations=await p.evaluate(async()=>(await window.axe.run('#workflow')).violations.map(v=>v.id))
+  assert.deepEqual(violations,[])
+}
 const test=async(language,route)=>{
   const addr=pathToFileURL(path.join(root,language,route,'index.html')).href
   const p=await browser.newPage({viewport:{width:1366,height:768},reducedMotion:'reduce'})
@@ -47,10 +70,11 @@ const test=async(language,route)=>{
       await p.locator('[data-select]').nth(i).click()
       const value=['107.4','107.2','108.9','78.8']
       const cost=['$1.08','$9.52','$4.60','$10.20']
-      const visible=p.locator('[data-panel]:visible')
+      const visible=p.locator('.intro [data-panel]:visible')
       assert.equal(await visible.count(),1)
       assert((await visible.innerText()).includes((route==='lab'?cost:value)[i]))
     }
+    if(route==='lab')await checkWorkflow(p,language)
     const entries=p.locator('[data-subject]')
     assert.equal(await entries.count(),route==='career'?14:9)
     assert.equal(await p.locator('[data-subject][open]').count(),0)
@@ -111,6 +135,10 @@ const test=async(language,route)=>{
     await p.setViewportSize({width,height})
     const sw=await p.evaluate(()=>document.documentElement.scrollWidth)
     assert(sw<=width+1,addr+' '+width+' scroll '+sw)
+    if(route==='lab'){
+      const widths=await p.locator('#workflow table').evaluate(el=>[el.scrollWidth,el.parentElement.clientWidth])
+      assert(widths[0]<=widths[1]+1,'PR comparison table at '+width)
+    }
     if(!route){
       for(let j=0;j<6;j++){
         await p.keyboard.press('ArrowRight')
@@ -131,9 +159,22 @@ const test=async(language,route)=>{
     assert.equal(new URL(p.url()).hash,route==='career'?'#case-14':'#trip')
     assert.equal(await p.locator('[data-subject][open]').count(),1)
   }
+  if(route==='lab'){
+    assert.equal(await p.locator('[data-panel=minutes]:visible,[data-panel=fix]:visible').count(),2)
+    await p.locator('#workflow-data summary').click()
+    await p.locator('.lang').click()
+    await p.waitForSelector('#workflow-data[open]')
+    assert.equal(new URL(p.url()).hash,'#workflow-data')
+  }
   if(['career','lab','studio'].includes(route)){
     await p.locator('.road-link').click()
     assert.equal(await p.locator('#journey').getAttribute('data-view'),route)
+    if(route==='lab'){
+      await p.locator('[data-stop=now]').click()
+      await p.locator('.evidence a[href$="#workflow"]:visible').click()
+      await p.waitForSelector('#workflow')
+      assert.equal(new URL(p.url()).hash,'#workflow')
+    }
   }
   await p.close()
   console.log(language||'ko',route||'city','OK')

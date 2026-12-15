@@ -1,10 +1,13 @@
 const search=new URLSearchParams(location.search)
+const selectors=['filter','topic']
 
 for(const group of document.querySelectorAll('[data-switch]')){
-  const buttons=group.querySelectorAll('[data-select]')
+  const key=group.dataset.switch||'select'
+  selectors.push(key)
+  const buttons=group.querySelectorAll('[data-'+key+']')
   for(const button of buttons)button.addEventListener('click',()=>{
     for(const b of buttons)b.setAttribute('aria-pressed',b===button)
-    for(const p of group.querySelectorAll('[data-panel]'))p.hidden=p.dataset.panel!==button.dataset.select
+    for(const p of group.querySelectorAll('[data-panel]'))p.hidden=p.dataset.panel!==button.dataset[key]
   })
 }
 const filters=document.querySelectorAll('[data-filter]')
@@ -25,7 +28,7 @@ for(const f of filters)f.addEventListener('click',()=>{
 })
 document.getElementById('print')?.addEventListener('click',()=>window.print())
 // Keep the active comparison or portfolio filter when switching languages.
-for(const selector of ['select','filter','topic']){
+for(const selector of selectors){
   if(!search.has(selector))continue
   const controls=[...document.querySelectorAll('[data-'+selector+']')]
   controls.find(control=>control.dataset[selector]===search.get(selector))?.click()
@@ -48,7 +51,7 @@ for(const entry of document.querySelectorAll('details[id]')){
 document.querySelector('.lang').addEventListener('click',e=>{
   const a=e.currentTarget
   const current=new URL(a.href)
-  for(const selector of ['select','filter','topic']){
+  for(const selector of selectors){
     const button=document.querySelector('[data-'+selector+'][aria-pressed=true]')
     if(button)current.searchParams.set(selector,button.dataset[selector])
   }

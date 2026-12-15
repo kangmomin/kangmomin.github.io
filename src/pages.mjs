@@ -66,6 +66,7 @@ export function render(page,en) {
 <link rel="icon" href="${root}assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${root}assets/base.css"><link rel="stylesheet" href="${root}assets/${isHome?'city':'inside'}.css">
 ${!isHome?`<link rel="stylesheet" href="${root}assets/railway.css">`:''}
+${page==='lab'?`<link rel="stylesheet" href="${root}assets/workflow.css">`:''}
 <script defer src="${root}assets/${isHome?'city':'inside'}.js"></script>
 </head><body class="${page}">${header}${main}${isHome?'':footer}</body></html>`
 }

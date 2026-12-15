@@ -16,6 +16,14 @@ Go 백엔드 개발자 강모민의 한국어·영어 포트폴리오입니다. 
 
 ![연구실 관점으로 본 강의 운영 시기의 로드맵](docs/roadmap.png)
 
+## 하네스 실험과 실제 PR 비교
+
+[예약 앱 실험](https://kangmomin.github.io/momin-city/lab/#harness)에서는 같은 과제를 네 조건에서 각각 세 번 실행했습니다. [실제 PR 51건 비교](https://kangmomin.github.io/momin-city/lab/#workflow)에서는 2026년 11월 18일부터 12월 10일까지 한 백엔드 저장소의 워크플로 기록을 네 버전 구간으로 나눠 살펴봤습니다.
+
+두 그래프에서 비용·시간·토큰과 CI 실패·추가 수정·머지 비율을 각각 선택할 수 있습니다. [측정 방법과 표](https://kangmomin.github.io/momin-city/lab/#workflow-data)에는 버전별 표본 수와 CI 집계 범위를 표시했습니다. 작업 종류와 표본 수가 달라 버전 변경의 효과를 단정하기 어렵습니다. 하단의 전체 저장소 사용량은 11월 16일부터 12월 14일까지 따로 집계했습니다.
+
+![하네스 버전별 PR당 비용 중앙값과 CI 실패율 비교](docs/workflow.png)
+
 ## 로컬에서 실행하기
 
 Node.js 24와 npm으로 빌드했습니다.
@@ -42,6 +50,7 @@ npm run build
 
 - `src/content.mjs`에 성능 수치, AI 실험 조건, 사례, 프로젝트 및 글 목록이 있습니다.
 - `src/experience.mjs`에서 개선 기록과 협업 사례를, `src/stations.mjs`와 `src/railway.mjs`에서 로드맵 원고와 노선도 화면을 관리합니다.
+- `src/workflow.mjs`와 `src/workflow.css`에서 연구실의 PR 비교 데이터와 그래프, 전체 저장소 사용량을 관리합니다.
 - `src/interiors.mjs`에서 본문, 도표, 이력서를 조립합니다. 한글과 영문은 같은 위치에서 편집할 수 있습니다.
 - `src/pages.mjs`에서 문서 제목, 언어 링크와 도시의 메뉴를 설정합니다.
 - `src/model.js`, `src/city.js`, `src/sky.mjs`에서 도시의 모형, 카메라와 노을을 그립니다. 모형을 크게 바꿀 때는 `assets/city.png`와 `assets/phone.png`의 정지 화면도 교체하세요.

@@ -1,5 +1,6 @@
 import { cases, projects, writing, conditions, measurements } from './content.mjs'
 import { careerRecords, labRecords, studyList, deliveries } from './experience.mjs'
+import { workflow, fieldLink } from './workflow.mjs'
 const two=i=>String(i).padStart(2,'0')
 export function inside({page,en,name,t,link,icon,ext,gh,blog,social}) {
  const tag=s=>`<div class="tag">${s}</div>`
@@ -81,9 +82,10 @@ export function inside({page,en,name,t,link,icon,ext,gh,blog,social}) {
     ['quicknote',t('앱을 켜고 곧바로 Markdown으로 적을 수 있는 Windows 메모장입니다. Tauri로 만들었습니다.','An instant Markdown notepad for Windows, built with Tauri.')],
     ['cpm',t('Codex 플러그인을 터미널에서 관리하기 위해 만든 명령줄 도구입니다.','A command-line manager for Codex plugins.')]]
    return `<main><div class="intro"><div>${tag('02    /    DEVELOPER LAB    /    '+name)}<h1>${t('AI 도구도<br><em>실험합니다.</em>','I test my<br><em>AI tools.</em>')}</h1><p>${t('8개월 동안 만든 검증 도구가 제값을 할까요? 같은 앱을 네 가지 조건으로 만들어 비용과 리뷰 결과를 비교했습니다.','Was my verification harness worth eight months of work? I compared cost and review scores across four setups for the same app.')}</p>
-   <div class="links">${ext(gh+'/harness-plugins','harness-plugins')}${ext(blog,'Velog')}</div></div>${chart}</div>
+   <div class="links">${fieldLink(t,icon)}${ext(gh+'/harness-plugins','harness-plugins')}${ext(blog,'Velog')}</div></div>${chart}</div>
    ${summary([[t('1,656회','1,656'),t('Claude Code 세션 · 기록 기준','Claude Code sessions logged')],['487',t('하네스 커밋 · 전체 브랜치','Harness commits · all branches')],['4.00 / 5',t('하네스 단독 블라인드 리뷰','Blind review · harness only')]])}
    <p class="note dataDate">${t('세션은 2025.12.23~2026.11.17 캐시 기준입니다. 5월 기록은 0으로 남아 있습니다. 커밋은 2026.04.03~12.10 집계입니다.','Session cache from Dec 23, 2025 to Nov 17, 2026. May was recorded as zero. Commits cover Apr 3 to Dec 10, 2026.')}</p>
+   ${workflow(context)}
    ${section('01 / EXPERIMENTS',t('실험과 개선 기록','Experiments'),studyList(context,labRecords(t),{ai:'AI',vision:t('이미지','Vision'),engine:t('성능','Performance'),ops:t('운영','Operations')}),'experiments')}
    ${section('02 / PRACTICE',t('검증하는 방식','My workflow'),record(t('직접 실행하고 다른 모델로 검토합니다','Run it, then get a second review'),'',t('실패하는 테스트를 먼저 씁니다. 구현 뒤에는 서버를 띄우고 실제 DB와 API로 확인합니다. 다른 모델의 지적도 재현 근거를 살핀 뒤 반영합니다.','I start with a failing test, then run the server against a real database and call its API. I check another model’s review against evidence before making changes.'))+record(t('사용 기록을 네 번 되읽었습니다','Four reviews of my own usage'),'',t('반복이 길어지는 지점과 비용이 집중되는 세션을 추적했습니다. 4월에 만든 하네스에 9월에는 난이도 구분을 넣고, 11월에는 규칙 검사를 lint로 옮겼습니다. 실험 후에는 스킬 8개와 에이전트 4개를 덜어냈습니다.','I tracked long loops and concentrated costs. I added task tiers to my April harness in September, moved mechanical checks to lint in November, and retired eight skills and four agents after the experiment.')))}
    ${section('03 / BUILDS',t('만든 도구와 서비스','Things I built'),repos.map(([repo,text])=>record(ext(gh+'/'+repo,repo),'',text)).join('')+record(ext('https://snap-share.xyz/','snap-share'),'',t('공유 코드로 사진을 골라 ZIP으로 받는 도구입니다.','A share code lets people choose photos and download a ZIP.')))}

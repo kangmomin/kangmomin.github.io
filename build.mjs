@@ -21,7 +21,7 @@ for (const [from,to] of Object.entries({
   '@fontsource/ibm-plex-mono/LICENSE':'IBM-Plex-Mono-LICENSE.txt',
   'three/LICENSE':'three-LICENSE.txt'
 })) fs.copyFileSync('node_modules/'+from,out+'/assets/'+to)
-for(const f of ['base','city','inside','railway']) fs.copyFileSync('src/'+f+'.css',out+'/assets/'+f+'.css')
+for(const f of ['base','city','inside','railway','workflow']) fs.copyFileSync('src/'+f+'.css',out+'/assets/'+f+'.css')
 for(const f of ['inside','city']) await build({
  entryPoints:['src/'+f+'.js'],bundle:true,minify:true,format:'iife',target:['es2020'],
  outfile:out+'/assets/'+f+'.js', legalComments:'eof'
