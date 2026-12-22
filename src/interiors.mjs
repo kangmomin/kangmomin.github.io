@@ -12,7 +12,7 @@ export function inside({page,en,name,t,link,icon,ext,gh,blog,social}) {
  const context={t,icon,gh,ext}
  const trail=(label)=>`<a class="backstory" href="${link('roadmap')}#${page}/maker">${icon('train')} ${label} ${icon('arrow')}</a>`
  const careerText=t('온라인 강의 서비스 백엔드를 첫 커밋부터 만들고 운영합니다. 이전에는 상품·가격 정책, 쿼리 성능과 MSSQL에서 PostgreSQL로의 데이터 이전을 담당했습니다. 2026년 12월에는 쿠폰 결제와 스마트펜 필기 분석 리포트를 운영에 배포했습니다.','I built the course platform backend from the first commit and run it today. Earlier I worked on pricing, query performance and the catalog migration from MSSQL to PostgreSQL. In December 2026 I released coupon checkout and smartpen handwriting reports to production.')
- const inabText=t('프로젝트마다 필요한 개발자와 팀을 꾸렸습니다. 통합 주문, 지역 관광, AI 동화 서비스 등 6건을 진행했습니다.','I brought developers together per project. We worked on six engagements including wholesale ordering, tourism and AI storytelling.')
+ const inabText=t('프로젝트마다 필요한 개발자와 팀을 꾸렸습니다. 통합 주문, 지역 관광, AI 동화 서비스 등 약 40건을 진행했습니다.','I brought developers together per project. We worked on about 40 engagements including wholesale ordering, tourism and AI storytelling.')
  const jobs=record('PostMath',t('2025.11 — 현재  /  백엔드 개발','2025.11 — Present  /  Backend engineer'),careerText)+record('INAB',t('2023.12 — 2026.01  /  외주 개발 사업 운영','2023.12 — 2026.01  /  Independent developer'),inabText)
  const education=t('경성대학교 소프트웨어학과 휴학 · 부산컴퓨터과학고등학교 소프트웨어학과 졸업','Software, Kyungsung University (on leave) · Software, Busan Computer Science High School (graduated)')
  const talk=t('HYPER-WEB 2023에서 주니어 개발자를 위한 헥사고날 아키텍처를 발표했습니다.','I spoke at HYPER-WEB 2023 about hexagonal architecture for junior developers.')
