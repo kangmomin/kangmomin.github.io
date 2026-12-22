@@ -46,7 +46,9 @@ export const projects=t=>[
  ['2025.01',0,t('비공개 프로젝트','Confidential project'),t('기술 구성만 공개합니다. 기간은 착수 월 기준입니다.','Only the stack and start month are public.'),'Java · Spring Boot · MySQL · Docker'],
  ['2025.03 – 05',2,t('웹 서비스 유지보수','Web maintenance'),t('React 화면에 기능을 더하고 오류를 수정했습니다. 중복 코드를 정리하고 서버 쪽에서 개선할 지점도 전달했습니다.','I added React features and fixed UI issues, removed duplicate code and documented opportunities for backend improvements.'),'React'],
  ['2025.07 – 08',0,t('일기 기반 동화 생성','Diary to storybook'),t('문자 인증, 언어 모델 서버 연동과 동화 생성 과정을 맡았습니다. 사용자가 기다리지 않아도 되도록 완성되면 푸시 알림을 보냈습니다.','I integrated SMS verification and an LLM service to turn diary entries into stories. A push notification lets readers know when a story is ready.'),'Java · Spring Boot · MySQL · Redis · Docker · S3'],
- ['2026.07',0,t('상담 결제 서비스','Consultation payments'),t('결제 후 복귀 흐름을 복구하고 상담원용 비밀번호 재설정 기능을 구현했습니다. 실제 브라우저를 이용한 테스트 19건을 통과했습니다.','I repaired the redirect after checkout and implemented password resets for consultants. All 19 end-to-end browser tests passed.'),'Express · Playwright']
+ ['2025.10 – 12',0,t('진료 지원 서비스','Clinical decision support'),t('입력 저장과 외부 검사의 트랜잭션을 나누고 알림 재시도 기준을 정했습니다.','I separated saving from an external check and defined when notifications retry.'),'Java · Spring Boot · JPA · MySQL · FCM'],
+ ['2026.07',0,t('상담 결제 서비스','Consultation payments'),t('결제 후 복귀 흐름을 복구하고 상담원용 비밀번호 재설정 기능을 구현했습니다. 실제 브라우저를 이용한 테스트 19건을 통과했습니다.','I repaired the redirect after checkout and implemented password resets for consultants. All 19 end-to-end browser tests passed.'),'Express · Playwright'],
+ ['2026.10 – 11',0,t('다중 사이트 주문·정산','Multi-site orders and settlement'),t('기존 서버를 Go로 옮기며 결제와 취소의 잠금 순서, 원장 고유 키, 사이트 개설 복구를 구현했습니다.','While moving an existing server to Go, I implemented lock ordering for payments and cancellations, unique ledger keys and recovery for site provisioning.'),'Go · PostgreSQL · OpenAPI · Next.js · Docker']
 ]
 export const writing=[
  ['2025.06.28','Vibe Coding 은 실패한 단어다.','Why “Vibe Coding” failed as a term','Vibe-Coding-은-실패한-단어다'],

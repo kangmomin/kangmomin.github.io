@@ -81,7 +81,7 @@ const test=async(language,route)=>{
     }
     if(route==='lab')await checkWorkflow(p,language)
     const entries=p.locator('[data-subject]')
-    assert.equal(await entries.count(),route==='career'?16:10)
+    assert.equal(await entries.count(),route==='career'?16:14)
     assert.equal(await p.locator('[data-subject][open]').count(),0)
     for(const control of await p.locator('[data-topic]').all()){
       await control.click()
@@ -95,7 +95,7 @@ const test=async(language,route)=>{
     }
     await entries.last().locator('summary').click()
   }else if(route==='studio'){
-    const counts=[7,5,1,1,2,4,2]
+    const counts=[9,7,1,1,3,4,2]
     for(const [i,n] of counts.entries()){
       await p.locator('.filters button').nth(i).click()
       assert.equal(await p.locator('[data-role]:visible').count(),n)

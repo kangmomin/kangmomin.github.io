@@ -1,6 +1,6 @@
 # kangmomin
 
-Go 백엔드 개발자 강모민의 한국어·영어 포트폴리오입니다. 3D 도시의 서버실에서는 PostgreSQL 성능 개선 전후를 비교하고, 연구실에서는 AI 개발 도구의 실험 결과를 살펴볼 수 있습니다. 스튜디오에는 협업 프로젝트 7건을 모았습니다.
+Go 백엔드 개발자 강모민의 한국어·영어 포트폴리오입니다. 3D 도시의 서버실에서는 PostgreSQL 성능 개선 전후를 비교하고, 연구실에서는 AI 개발 도구의 실험 결과를 살펴볼 수 있습니다. 스튜디오에는 협업 프로젝트 9건을 모았습니다.
 
 [포트폴리오](https://kangmomin.github.io/) · [English](https://kangmomin.github.io/en/) · [개발 로드맵](https://kangmomin.github.io/roadmap/) · [한국어 이력서 PDF](resume/Momin-Kang-ko.pdf) · [English résumé PDF](resume/Momin-Kang-en.pdf) · [Velog](https://velog.io/@koldin108902/posts)
 
@@ -11,8 +11,8 @@ Go 백엔드 개발자 강모민의 한국어·영어 포트폴리오입니다. 
 메인의 전철을 누르거나 상단의 로드맵을 선택하세요. 중학교 때 처음 만진 아두이노부터 현재까지 열 개의 역에 네 가지 이야기가 있습니다. 같은 역에서 관점을 바꿀 수 있고 선택한 이야기의 주소를 공유할 수 있습니다.
 
 - [서버실](https://kangmomin.github.io/career/#cases)에서 데이터, 운영, 설계에 관한 16건의 문제 해결 기록을 펼쳐 볼 수 있습니다.
-- [연구실](https://kangmomin.github.io/lab/#experiments)에는 AI, 이미지 처리, 데이터 전송, SQL 엔진 등 10건의 실험 기록을 모았습니다.
-- [스튜디오](https://kangmomin.github.io/studio/#work)에서는 협업 프로젝트 7건을 역할과 분야별로 살펴볼 수 있습니다.
+- [연구실](https://kangmomin.github.io/lab/#experiments)에는 AI, 이미지 처리, 데이터 전송, SQL 엔진 등 14건의 실험 기록을 모았습니다.
+- [스튜디오](https://kangmomin.github.io/studio/#work)에서는 협업 프로젝트 9건을 역할과 분야별로 살펴볼 수 있습니다.
 
 ![연구실 관점으로 본 강의 운영 시기의 로드맵](docs/roadmap.png)
 
