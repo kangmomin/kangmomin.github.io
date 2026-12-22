@@ -81,7 +81,7 @@ const test=async(language,route)=>{
     }
     if(route==='lab')await checkWorkflow(p,language)
     const entries=p.locator('[data-subject]')
-    assert.equal(await entries.count(),route==='career'?14:9)
+    assert.equal(await entries.count(),route==='career'?16:10)
     assert.equal(await p.locator('[data-subject][open]').count(),0)
     for(const control of await p.locator('[data-topic]').all()){
       await control.click()
@@ -162,7 +162,7 @@ const test=async(language,route)=>{
   assert.equal(await p.locator('html').getAttribute('lang'),language?'ko':'en')
   if(route==='roadmap')assert.equal(new URL(p.url()).hash,'#studio/now')
   if(route==='career'||route==='lab'){
-    assert.equal(new URL(p.url()).hash,route==='career'?'#case-14':'#trip')
+    assert.equal(new URL(p.url()).hash,route==='career'?'#case-16':'#trip')
     assert.equal(await p.locator('[data-subject][open]').count(),1)
   }
   if(route==='lab'){

@@ -11,11 +11,13 @@ export function inside({page,en,name,t,link,icon,ext,gh,blog,social}) {
  const caseList=cases(t)
  const context={t,icon,gh,ext}
  const trail=(label)=>`<a class="backstory" href="${link('roadmap')}#${page}/maker">${icon('train')} ${label} ${icon('arrow')}</a>`
- const careerText=t('온라인 강의 서비스 백엔드를 첫 커밋부터 만들고 운영합니다. 이전에는 상품·가격 정책, 쿼리 성능과 MSSQL에서 PostgreSQL로의 데이터 이전을 담당했습니다.','I built the course platform backend from the first commit and run it today. Earlier I worked on pricing, query performance and the catalog migration from MSSQL to PostgreSQL.')
+ const careerText=t('온라인 강의 서비스 백엔드를 첫 커밋부터 만들고 운영합니다. 이전에는 상품·가격 정책, 쿼리 성능과 MSSQL에서 PostgreSQL로의 데이터 이전을 담당했습니다. 2026년 12월에는 쿠폰 결제와 스마트펜 필기 분석 리포트를 운영에 배포했습니다.','I built the course platform backend from the first commit and run it today. Earlier I worked on pricing, query performance and the catalog migration from MSSQL to PostgreSQL. In December 2026 I released coupon checkout and smartpen handwriting reports to production.')
  const inabText=t('프로젝트마다 필요한 개발자와 팀을 꾸렸습니다. 통합 주문, 지역 관광, AI 동화 서비스 등 6건을 진행했습니다.','I brought developers together per project. We worked on six engagements including wholesale ordering, tourism and AI storytelling.')
  const jobs=record('PostMath',t('2025.11 — 현재  /  백엔드 개발','2025.11 — Present  /  Backend engineer'),careerText)+record('INAB',t('2023.12 — 2026.01  /  외주 개발 사업 운영','2023.12 — 2026.01  /  Independent developer'),inabText)
  const education=t('경성대학교 소프트웨어학과 휴학 · 부산컴퓨터과학고등학교 소프트웨어학과 졸업','Software, Kyungsung University (on leave) · Software, Busan Computer Science High School (graduated)')
  const talk=t('HYPER-WEB 2023에서 주니어 개발자를 위한 헥사고날 아키텍처를 발표했습니다.','I spoke at HYPER-WEB 2023 about hexagonal architecture for junior developers.')
+ const crossoverUrl='https://backgongdang.org/crossover-2026'
+ const talk2=t('백공 CROSSOVER 2026에서 AI 트렌드와 하네스 실험 결과, lint 적용 뒤의 사용 경험을 발표했습니다.','I spoke at Baekgong CROSSOVER 2026 about AI trends, my harness experiments and what changed after moving checks to lint.')
  const frc=t('F1 게임의 주행 데이터를 팀 단위로 시각화합니다. Go로 UDP 패킷을 읽고 WebRTC로 브라우저에 전달합니다. React 화면에서 필요한 값만 구독해 초당 60회의 불필요한 렌더링을 없앴습니다.','I visualize team telemetry from F1 games. Go reads UDP packets and sends data to the browser via WebRTC. Narrower React subscriptions removed 60 unnecessary renders per second.')
  const experiment=t('회의실 예약 앱을 같은 조건에서 세 번씩 만들었습니다. 하네스를 적용하니 블라인드 리뷰 점수는 3.27에서 4.00으로 올랐고, CLI가 집계한 비용 중앙값은 8.8배가 됐습니다. 가벼운 작업 경로를 만들고 반복은 세 번으로 제한했습니다.','I ran a meeting room booking task three times per setup. With the harness, blind review scores rose from 3.27 to 4.00 and median CLI-reported cost grew 8.8×. I added a lighter workflow and capped loops at three passes.')
  const practice=t('결론을 먼저 쓰고 측정 조건과 한계를 함께 적습니다. 변경이 크면 배포 단위를 나누고 단계마다 되돌리는 방법을 남깁니다.','I lead with results and record test conditions and limits alongside them. For large changes I plan smaller releases with rollback steps for each one.')
@@ -37,7 +39,7 @@ export function inside({page,en,name,t,link,icon,ext,gh,blog,social}) {
  ${section('02',t('기술 사례','Selected work'),caseList.slice(1,4).map(([title,result,p])=>record(title,'',result+' '+p)).join(''))}
  ${section('03',t('개인 프로젝트','Projects'),record('FRC','',''+frc)+record(t('AI 검증 하네스','AI verification harness'),'',experiment))}
  ${section('04',t('기술','Skills'),stack)}
- ${section('05',t('학력과 발표','Education & talk'),`<p>${education}</p><p>${talk}</p>`)}
+ ${section('05',t('학력과 발표','Education & talk'),`<p>${education}</p><p>${talk2} ${talk}</p>`)}
  </article></main>`
  if(page==='career'){
     const graph=`<div class="report" data-switch>
@@ -59,7 +61,7 @@ export function inside({page,en,name,t,link,icon,ext,gh,blog,social}) {
     ${section('02 / CASES',t('문제 해결 기록','Case studies'),studyList(context,careerRecords(t,caseList),{data:t('데이터','Data'),ops:t('운영','Operations'),design:t('설계','Design')}),'cases')}
     ${section('03 / EXPERIMENT',t('AI 검증 도구','AI tooling'),record(t('도구의 비용도 측정합니다','Measuring my tools'),'',experiment)+button(link('lab'),t('실험 조건 비교','Compare setups')))}
     ${section('04 / PROJECT',t('개인 서비스','Side project'),record('FRC','GO  /  WEBRTC  /  REACT',frc)+ext(gh+'/frc.engineer','GitHub')+trail(t('첫 서버부터 현재까지','Trace my backend career')))}
-    ${section('05 / SKILLS',t('기술과 활동','Skills & activities'),stack+record(t('학력과 발표','Education and talks'),'',education+'. '+talk)+record(t('수상','Awards'),'',t('STAC 공모전 가작(2021) · 교내 전공실기 공모전 금상(2021), 은상(2023)','STAC honorable mention (2021) · School software competition, gold (2021) and silver (2023)'))+record(t('일하는 방식','How I work'),'',practice))}
+    ${section('05 / SKILLS',t('기술과 활동','Skills & activities'),stack+record(t('학력과 발표','Education and talks'),'',education+'. '+talk2+' '+talk)+record(t('수상','Awards'),'',t('STAC 공모전 가작(2021) · 교내 전공실기 공모전 금상(2021), 은상(2023)','STAC honorable mention (2021) · School software competition, gold (2021) and silver (2023)'))+record(t('일하는 방식','How I work'),'',practice))}
     </main>`
  }
  if(page==='lab'){
@@ -89,7 +91,7 @@ export function inside({page,en,name,t,link,icon,ext,gh,blog,social}) {
    ${section('01 / EXPERIMENTS',t('실험과 개선 기록','Experiments'),studyList(context,labRecords(t),{ai:'AI',vision:t('이미지','Vision'),engine:t('성능','Performance'),ops:t('운영','Operations')}),'experiments')}
    ${section('02 / PRACTICE',t('검증하는 방식','My workflow'),record(t('직접 실행하고 다른 모델로 검토합니다','Run it, then get a second review'),'',t('실패하는 테스트를 먼저 씁니다. 구현 뒤에는 서버를 띄우고 실제 DB와 API로 확인합니다. 다른 모델의 지적도 재현 근거를 살핀 뒤 반영합니다.','I start with a failing test, then run the server against a real database and call its API. I check another model’s review against evidence before making changes.'))+record(t('사용 기록을 네 번 되읽었습니다','Four reviews of my own usage'),'',t('반복이 길어지는 지점과 비용이 집중되는 세션을 추적했습니다. 4월에 만든 하네스에 9월에는 난이도 구분을 넣고, 11월에는 규칙 검사를 lint로 옮겼습니다. 실험 후에는 스킬 8개와 에이전트 4개를 덜어냈습니다.','I tracked long loops and concentrated costs. I added task tiers to my April harness in September, moved mechanical checks to lint in November, and retired eight skills and four agents after the experiment.')))}
    ${section('03 / BUILDS',t('만든 도구와 서비스','Things I built'),repos.map(([repo,text])=>record(ext(gh+'/'+repo,repo),'',text)).join('')+record(ext('https://snap-share.xyz/','snap-share'),'',t('공유 코드로 사진을 골라 ZIP으로 받는 도구입니다.','A share code lets people choose photos and download a ZIP.')))}
-   ${section('04 / NOTES',t('글과 발표','Writing & talks'),writing.map(([date,ko,english,slug])=>`<div class="post"><time>${date}</time>${ext('https://velog.io/@koldin108902/'+slug,t(ko,english))}</div>`).join('')+record('HYPER-WEB 2023','2023.11.25',talk)+record(t('동아리와 사내 공유','Teaching and sharing'),'',t('고등학교 동아리에서 HTML부터 React까지 가르쳤습니다. 지금은 동료들에게 API 스키마 생성과 실제 서버 테스트 도구를 공유합니다.','I taught HTML through React at my high school club. Today I share tools for API schemas and server tests with colleagues.')))}
+   ${section('04 / NOTES',t('글과 발표','Writing & talks'),writing.map(([date,ko,english,slug])=>`<div class="post"><time>${date}</time>${ext('https://velog.io/@koldin108902/'+slug,t(ko,english))}</div>`).join('')+record(ext(crossoverUrl,t('백공 CROSSOVER 2026','Baekgong CROSSOVER 2026')),'2026.12.19',t('「고능한 AI 부리기: 바이브코딩에 절여진 회사에 종사하며 느낀점」을 발표했습니다. AI 트렌드, 하네스 실험 결과, 규칙 검사를 lint로 옮긴 뒤의 사용 경험과 실험 결과를 공유했습니다.','My talk was “Putting capable AI to work: notes from a company steeped in vibe coding.” I covered AI trends, my harness experiments and the results of moving rule checks to lint.'))+record('HYPER-WEB 2023','2023.11.25',talk)+record(t('동아리와 사내 공유','Teaching and sharing'),'',t('고등학교 동아리에서 HTML부터 React까지 가르쳤습니다. 지금은 동료들에게 API 스키마 생성과 실제 서버 테스트 도구를 공유합니다.','I taught HTML through React at my high school club. Today I share tools for API schemas and server tests with colleagues.')))}
    ${section('05 / PRODUCT',t('제품 안의 AI','AI in production'),record(t('강의부터 퀴즈와 피드백까지','From lectures to quizzes and feedback'),'',t('강의 요약과 개념 퀴즈, 과제 영상 피드백 초안, 스마트펜 필기 분석을 만들었습니다. 영상이 다시 올라오면 이전 요약을 저장하지 않고 모델 응답의 형식과 길이를 검사합니다. 퀴즈는 강사가 승인한 뒤에만 학생에게 보입니다.','I built lecture summaries, quizzes, video feedback drafts and handwriting analysis. Summaries must match the latest upload, and responses pass schema and length checks. Students only see instructor-approved quizzes.'))+trail(t('실험으로 돌아보는 개발 로드맵','Explore my experiments over time')))}
    </main>`
  }

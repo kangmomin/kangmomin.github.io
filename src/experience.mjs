@@ -72,7 +72,19 @@ export function careerRecords(t, cases){
       problem:t('API 계약과 DB 설계, 상태 전이를 따로 기록하다 보니 한 기능을 바꿨을 때 함께 고쳐야 할 문서가 여러 곳에 있었습니다.','API contracts, database designs and state transitions live in separate documents. A single change can affect several at once.'),
       approach:t('구현을 마칠 때 관련 문서를 찾아 코드와 비교합니다. 의도한 변경인지 구현 오류인지 모호할 때는 차이를 먼저 보여주고 사람이 방향을 정합니다.','After implementation I compare related designs with the code. If intent is ambiguous, a person reviews the difference before either side changes.'),
       check:t('API와 DB 설계, 시퀀스, RFC 등을 포함해 문서 91개를 새로 작성했고 변경 후 동기화 절차를 작업 흐름에 넣었습니다.','I authored 91 design documents including APIs, schemas, sequences and RFCs, and added a synchronization step after code changes.'),
-      scope:t('91개는 새 문서 수입니다. 문서 불일치가 얼마나 줄었는지는 따로 집계하지 않았습니다.','The count measures new documents. I did not separately measure a reduction in inconsistencies.')}
+      scope:t('91개는 새 문서 수입니다. 문서 불일치가 얼마나 줄었는지는 따로 집계하지 않았습니다.','The count measures new documents. I did not separately measure a reduction in inconsistencies.')},
+    {id:'case-15',group:'ops',title:t('쿠폰은 결제가 확정된 뒤에 차감합니다','Redeeming coupons only after payment'),
+      summary:t('주문 때는 검증만 합니다. 결제 뒤 차감에 실패하면 수강권을 주지 않고 주문을 취소합니다.','Checkout only validates a coupon. If redemption fails after payment, the order is cancelled and no access is granted.'),
+      problem:t('쿠폰은 다른 서비스가 관리합니다. 주문할 때 차감하면 결제를 포기한 주문이 쿠폰을 소모합니다. 결제 뒤에 차감하면 그 사이에 쿠폰이 소진될 수 있었습니다.','Another service owns coupons. Redeeming at checkout would spend coupons on abandoned orders. Redeeming after payment leaves a window in which a coupon can run out.'),
+      approach:t('주문 단계에서는 쿠폰의 대상 강의와 남은 횟수를 검증하고 할인가로 결제를 준비합니다. 결제 완료 이벤트에서 쿠폰을 차감합니다. 차감할 수 없으면 수강권을 지급하지 않고 주문마다 고정한 요청 ID로 전액 취소합니다. 쿠폰 서비스에 장애가 있으면 메시지를 다시 전달받습니다.','Checkout validates eligible courses and remaining uses, then prepares payment at the discounted price. The payment event redeems the coupon. If redemption is refused, no access is granted and the order is fully cancelled with a request ID fixed per order. During a coupon service outage the message is redelivered.'),
+      check:t('정률·정액 쿠폰, 여러 쿠폰의 합산 상한, 차감 실패 경로를 테스트로 확인했습니다. 쿠폰으로 강의가 0원이 되는 주문은 거절합니다. 2026년 12월 21일에 운영에 배포했습니다.','Tests cover percentage and fixed coupons, the cap on combined discounts and the failed redemption path. Orders that a coupon would make free are rejected. I released it to production on December 21, 2026.'),
+      scope:t('처음 설계에서는 재전달 때의 중복 차감 방지와 환불 시 쿠폰 복원을 범위에서 제외했습니다.','The initial design left out protection against double redemption on redelivery and restoring coupons after a refund.')},
+    {id:'case-16',group:'design',title:t('문항마다 부르던 모델을 페이지당 한 번으로','One model call per page instead of one per problem'),
+      summary:t('필기 분석 한 쪽의 추정 비용을 0.053달러에서 0.0148달러로 줄였습니다.','The estimated cost of analyzing one page fell from $0.053 to $0.0148.'),
+      problem:t('스마트펜 필기 분석은 페이지와 문항마다 모델을 따로 불렀습니다. 문항이 많은 페이지일수록 호출과 비용이 함께 늘었습니다.','Handwriting analysis called the model once for the page and once per problem. Calls and cost grew with the number of problems on a page.'),
+      approach:t('한 페이지의 문항을 호출 한 번에서 채점하도록 응답 스키마를 고정했습니다. 필기 시간과 문항별 방문 횟수, 멈춘 구간은 획의 시각과 문항 영역으로 서버가 계산합니다. 정답 키는 교재 페이지마다 한 번만 만들어 학생들이 함께 씁니다.','A strict response schema grades every problem on a page in one call. The server computes writing time, visits per problem and pauses from stroke timestamps and problem regions. Each textbook page gets one answer key shared by all students.'),
+      check:t('필기 22건 83쪽에서 호출 137건이 모두 스키마를 통과했고 문항 번호와 개수가 어긋난 응답은 없었습니다. 같은 83쪽의 비용은 약 3.42달러에서 1.89달러가 됐습니다. 2026년 12월 21일에 운영에 배포했습니다.','Across 22 submissions and 83 pages, all 137 calls passed the schema with no mismatch in problem numbers or counts. Cost for the same 83 pages went from about $3.42 to $1.89. I released it to production on December 21, 2026.'),
+      scope:t('로컬에서 모델 하나로 잰 값입니다. 채점은 손글씨 판독 품질에 좌우되고, 모델이 만든 정답 키는 틀릴 수 있습니다.','These are local measurements with one model. Grading depends on handwriting recognition, and a model-generated answer key can be wrong.')}
   ]
 }
 
@@ -99,6 +111,13 @@ export function labRecords(t){
       t('문단과 검색 키 벡터를 따로 저장했습니다. AI가 문단을 나눌 때는 범위와 제목만 받고 실제 텍스트는 원문에서 다시 꺼냅니다.','I stored passage and key vectors separately. The model returns ranges and titles for chunking, and I recover the text from the source.'),
       t('교재 3권의 문단 색인에서 조각 1,411개와 검색 토픽 486개를 연결했습니다. 최초 실행은 0.097달러, 기존 키를 재사용한 재임베딩은 0.0024달러였습니다.','The test index linked 1,411 passages to 486 search topics across three books. The first run cost $0.097 and re-embedding existing keys cost $0.0024.'),
       t('두 실행의 작업 범위가 다릅니다. 전체 교재의 검색 정확도나 같은 작업의 비용 개선률을 잰 실험은 아닙니다.','The runs performed different work. They establish neither a like-for-like speedup nor corpus-wide retrieval accuracy.')],
+    ['pen','ai','',
+      t('가벼운 모델로 읽고, 엇갈린 문항만 다시 봤습니다','A lighter model first, a second look only on conflicts'),
+      t('두 모델을 섞어 필기 분석의 월 추정 비용을 139,269원에서 60,120원으로 줄였습니다.','Mixing two models cut the estimated monthly cost of handwriting analysis from ₩139,269 to ₩60,120.'),
+      t('필기 풀이 분석을 모두 상위 모델로 처리하면 학생 수만큼 비용이 늘었습니다. 모두 경량 모델로 바꾸면 틀린 곳을 짚는 근거가 약해졌습니다.','Running every step on the larger model made cost grow with each student. Running every step on the lighter model weakened the evidence for where a solution went wrong.'),
+      t('손글씨 판독은 경량 모델이 먼저 합니다. 불확실하거나 판정이 충돌한 문항만 상위 모델이 원본과 대조합니다. 같은 필기의 답 39개와 교정 장면 8개를 구성마다 세 번씩 비교했습니다.','The lighter model reads the handwriting first. The larger model checks the original only for uncertain or conflicting problems. I compared 39 answers and 8 correction scenes from the same handwriting three times per setup.'),
+      t('정오 판정 일치는 상위 모델만 쓸 때 113/117, 혼합일 때 117/117이었습니다. 교정 장면 일치는 23/24에서 22/24로 한 건 줄었습니다. 경량 모델만 쓰면 8/24였습니다.','Verdicts matched in 113 of 117 comparisons with the larger model alone and in all 117 with the mix. Matching correction scenes went from 23 to 22 of 24. The lighter model alone matched 8 of 24.'),
+      t('월 비용은 30명이 하루 8쪽씩 24일 제출한다고 가정한 추정치입니다. 비식별 자료로 서비스와 분리해 실행했고, 교사가 확정한 성적과 비교한 정확도가 아닙니다.','The monthly cost assumes 30 students submitting 8 pages a day for 24 days. I ran the experiment on de-identified data outside the service. It does not measure accuracy against teacher-confirmed grades.')],
     ['orb','vision','',
       t('페이지는 찾았는데 보정은 틀렸습니다','The right page, the wrong crop'),
       t('특징점을 1,500개에서 300개로 줄이자 매칭 p50이 11.4ms에서 0.53ms로 줄었습니다.','Reducing the feature cap from 1,500 to 300 brought median matching time from 11.4 ms to 0.53 ms.'),

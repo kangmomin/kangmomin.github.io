@@ -12,7 +12,7 @@ export const cases=t=>[
   [t('첫 커밋에서 강의 서비스 운영까지','From the first commit to a running course platform'),
    t('5개월 동안 수강권, 영상 진도, 결제와 학습 보상까지 구축했습니다.','I built enrollment, video progress, payment handling and rewards in five months.'),
    t('2026년 7월, 헬스 체크와 DB 연결부터 시작했습니다. 서비스 간 연동이 늘어나자 계층 간 의존 방향과 오류 응답 형식, 라우트 목록을 테스트로 고정했습니다.','I started in July 2026 with a health check and a database connection. As integrations grew, I wrote tests for dependency boundaries, error responses and the route inventory.'),
-   t('REST 경로 약 100개, DB 마이그레이션 113개, 테스트 파일 207개 중 실제 DB 통합 테스트 파일은 27개입니다. 기능별 배포와 롤백 순서도 남겼습니다.','The service has about 100 REST routes, 113 migrations and 207 test files, including 27 for integration with a real database. I recorded deployment and rollback steps for each feature.'),
+   t('REST 경로 약 100개, DB 마이그레이션 122개, 테스트 파일 212개 중 실제 DB 통합 테스트 파일은 27개입니다. 기능별 배포와 롤백 순서도 남겼습니다.','The service has about 100 REST routes, 122 migrations and 212 test files, including 27 for integration with a real database. I recorded deployment and rollback steps for each feature.'),
    t('작성자 기준 1,166건 중 871건에 AI 공동 작성 표시가 있습니다. 커밋 비율은 코드 기여량이나 단독 작업 비율을 뜻하지 않습니다.','Of my 1,166 commits, 871 carry an AI co-author tag. Commit share does not measure lines of code or work done alone.')],
   [t('학생 요청이 과거 기록까지 읽던 이유','Why student requests scanned old records'),
    t('진도 저장의 로컬 p50을 107.4ms에서 9.9ms로 줄였습니다.','Local median latency for progress saves dropped from 107.4 to 9.9 ms.'),
