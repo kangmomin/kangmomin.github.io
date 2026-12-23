@@ -198,6 +198,35 @@ try{
    if(route==='lab')await p.waitForSelector('#workflow-data[open]')
  }
  console.log('12 previous addresses OK')
+ for(const lang of ['','en']){
+   const pageUrl=route=>pathToFileURL(path.join(root,lang,route,'index.html')).href
+   await p.setViewportSize({width:320,height:580})
+   await p.goto(pageUrl(''))
+   await p.locator('.quick a[href$="resume/index.html"]').click()
+   assert.equal(p.url(),pageUrl('resume'))
+   await p.goto(pageUrl(''))
+   await p.locator('.quick a[href$="#lora"]').click()
+   await p.waitForSelector('#lora[open] article')
+   assert.equal(p.url(),pageUrl('lab')+'#lora')
+   await p.evaluate(()=>document.fonts.ready)
+   assert(await p.locator('#lora pre').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   await p.locator('.lang').click()
+   await p.waitForSelector('#lora[open] article')
+   assert.equal(await p.locator('html').getAttribute('lang'),lang?'ko':'en')
+   assert.equal(new URL(p.url()).hash,'#lora')
+   for(const room of ['career','lab','studio']){
+     await p.goto(pageUrl(room))
+     const links=p.locator('.reading a')
+     assert.equal(await links.count(),3)
+     for(const link of await links.all()){
+       const id=await link.getAttribute('href')
+       await link.click()
+       await p.waitForSelector(id+'[open]')
+     }
+   }
+ }
+ console.log('Reading paths and bilingual notebook OK')
  await p.goto(pathToFileURL(path.join(root,'index.html')).href)
  await p.waitForSelector('.fallback')
  await p.locator('.shortcuts a').nth(2).click()
