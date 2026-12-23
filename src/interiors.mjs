@@ -91,11 +91,10 @@ export function inside({page,en,name,t,link,icon,ext,gh,blog,social}) {
    return `<main><div class="intro"><div>${tag('02    /    DEVELOPER LAB    /    '+name)}<h1>${t('비용이<br><em>8.8배?</em>','<em>8.8×</em><br>the cost?')}</h1><p>${t('8개월 동안 만든 하네스로 회의실 예약 앱을 만들어봤습니다. 블라인드 리뷰 점수는 3.27점에서 4.00점으로 올랐습니다. 근데 CLI 추정 비용 중앙값도 기본 설정의 8.8배가 됐습니다. 어디까지 자동화할 만할까요?', 'I spent eight months building a harness, then tried it on a meeting-room booking app. Blind reviews went from 3.27 to 4.00 out of 5. Median estimated CLI cost went up 8.8×. Which checks were worth keeping?')}</p>
    <div class="links">${fieldLink(t,icon)}${ext(gh+'/harness-plugins','harness-plugins')}${ext(blog,'Velog')}</div></div>${chart}</div>
    ${readingList(t,icon,[
-     ['lora','READING NOTE','LoRA로 어디까지 깎을 수 있을까?','How far can I push LoRA?'],
+     ['pen','AI · COST','스마트펜 필기 분석 비용을 줄인 과정','Reducing the cost of handwriting analysis'],
      ['harness','EXPERIMENT','같은 앱을 열두 번 만들었다','Building the same app twelve times'],
      ['telemetry','FRC','앞차를 놓친 코너를 찾고 싶었다','Where did I lose the car ahead?']
    ])}
-   ${notebook(t,icon,ext)}
    ${summary([[t('1,656회','1,656'),t('Claude Code 세션 · 기록 기준','Claude Code sessions logged')],['487',t('하네스 커밋 · 전체 브랜치','Harness commits · all branches')],['4.00 / 5',t('하네스 단독 블라인드 리뷰','Blind review · harness only')]])}
    <p class="note dataDate">${t('세션은 2025.12.23~2026.11.17 캐시 기준입니다. 5월 기록은 0으로 남아 있습니다. 커밋은 2026.04.03~12.10 집계입니다.','Session cache from Dec 23, 2025 to Nov 17, 2026. May was recorded as zero. Commits cover Apr 3 to Dec 10, 2026.')}</p>
    ${workflow(context)}
@@ -155,34 +154,4 @@ function readingList(t,icon,items){
   return `<nav class="reading" aria-label="${t('추천 기록','Selected stories')}">${items.map(([id,category,ko,en])=>
     `<a href="#${id}"><span>${category}</span><strong>${t(ko,en)}</strong>${icon('arrow')}</a>`
   ).join('')}</nav>`
-}
-
-function notebook(t,icon,ext){
-  const p=(ko,en)=>`<p>${t(ko,en)}</p>`
-  return `<details class="notebook" id="lora">
-    <summary><span class="tag">FIELD NOTE　/　2026.12.23</span><strong>${t('LoRA로 어디까지 깎을 수 있을까?', 'How far can I push LoRA?')}</strong>${icon('plus')}</summary>
-    <article aria-label="${t('LoRA 공부 기록','Reading notes on LoRA')}">
-      ${p('“근데 이렇게 하면 이런 경우에 문제가 생기는 거 아닌가?”','“Hang on. Wouldn’t this break if that happened?”')}
-      ${p('AI한테 코드를 짜달라고 해놓고 내가 또 물어본다. 그럼 얘가 코드를 고친다. 다음에 비슷한 작업을 시키면 난 또 비슷한 얘기를 한다.', 'I ask an AI to write some code, then I ask it that question. It fixes the code. Next time I ask it to do something similar, I catch myself asking pretty much the same question.')}
-      ${p('이럴 거면 내가 주는 피드백을 모아뒀다가 주기적으로 학습시키면 되지 않을까 싶었다. 그러다 LoRA를 찾아봤다.', 'I started wondering whether I could save those reviews and periodically fine-tune a model on them. That’s how I ended up reading about LoRA.')}
-      <h3>${t('가운데 있는 4가 마음에 안 든다','I want to change the 4 in the middle')}</h3>
-      ${p('LoRA는 기존 가중치를 그대로 두고 작은 행렬 두 개를 학습시킨다. 둘을 곱한 값을 기존 가중치에 더한다. 일단 스케일링은 빼고 보자.', 'LoRA freezes the original weights and trains two smaller matrices. Their product gets added to the original weights. I’m leaving out the scale factor here.')}
-      ${p('4,096 × 4,096짜리 행렬 하나면 파라미터가 16,777,216개다. rank를 8로 두면 두 행렬을 합쳐서 65,536개다. 약 0.39%. 근데 곱하고 나면 크기는 똑같이 4,096 × 4,096이다. 그럼 어차피 다 바꿀 수 있는 거 아닌가?', 'One 4,096 × 4,096 matrix has 16,777,216 parameters. At rank 8 the two factors have 65,536 between them. About 0.39%. But multiply them and you’re back to 4,096 × 4,096. Couldn’t I change every entry anyway?')}
-      <figure>
-        <pre aria-hidden="true">1  2  3        1  2  3
-2  <b>4</b>  6   →    2  <b>5</b>  6
-3  6  9        3  6  9</pre>
-        <figcaption>${t('변화량 행렬에서 가운데 4만 5로 바꾸면 rank가 1에서 2가 된다.', 'Changing just the central 4 to 5 takes this update from rank 1 to rank 2.')}</figcaption>
-      </figure>
-      ${p('왼쪽은 [1, 2, 3]을 세로로 한 번, 가로로 한 번 놓고 곱한 결과다. 두 번째 줄은 첫 줄의 두 배고 세 번째 줄은 세 배다. 가운데만 5로 바꾸는 순간 두 번째 줄이 첫 줄의 배수가 아니게 된다. rank 1로는 오른쪽을 만들 수가 없다.', 'On the left I multiplied the column [1, 2, 3] by the row [1, 2, 3]. Every row is a multiple of the first. Change that 4 to a 5 and the second row breaks the pattern. No rank-one product can give me the matrix on the right.')}
-      ${p('그럼 다음 달에 피드백을 더 모아서 또 학습시키면?', 'What if I collect another month of feedback and train again?')}
-      ${p('같은 rank 8 어댑터를 계속 학습시키면 더 나은 값을 찾을 순 있다. 그래도 그 행렬에 더하는 변화량의 rank는 여전히 최대 8이다. 기존 가중치에 병합하고 새 어댑터를 붙이면 얘기가 좀 달라진다. 두 번 합친 변화량은 최대 16까지 갈 수 있다. 꼭 16이 된다는 얘기는 아니다.', 'More training can find better values for the same rank-8 adapter. The update to that matrix still has rank at most 8. Merge it and train a fresh adapter, though, and the combined update can reach rank 16. It doesn’t have to.')}
-      <p>${ext('https://arxiv.org/abs/2405.09673','LoRA Learns Less and Forgets Less')}${t('에선 코딩과 수학을 학습시켰을 때 흔히 쓰는 낮은 rank 설정이 풀 파인튜닝보다 덜 배웠다고 한다. 대신 다른 분야에서 기존 성능을 더 잘 유지했다.', ' reports that in its coding and math experiments, typical low-rank settings learned less than full fine-tuning but retained more performance on unrelated tasks.')}</p>
-      ${p('사실 여기까지 보고 내가 학습시키려던 걸 다시 생각해봤다.', 'That got me thinking about what I was going to feed the model.')}
-      <blockquote>${t('이거 왜 Service에서 처리함? Repository로 옮겨줘.', 'Why is this in the service? Move it to the repository.')}</blockquote>
-      ${p('이런 걸 수백 번 학습시키면 어디까지가 Repository의 역할인지 판단을 잘하게 될까? 아님 그냥 내가 Service에 뭘 작성하는 걸 싫어한다고 생각할까?', 'After a few hundred of those, would it get better at deciding what belongs in a repository? Or would it just learn that I don’t like seeing code in services?')}
-      ${p('애초에 내가 잘못 리뷰한 거면?', 'What if my review was wrong in the first place?')}
-      <div class="sources">${ext('https://arxiv.org/abs/2106.09685',t('LoRA 원 논문','LoRA paper'))} · ${ext('https://arxiv.org/abs/2307.05695','ReLoRA')}</div>
-    </article>
-  </details>`
 }
