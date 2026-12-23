@@ -189,3 +189,21 @@ summary strong{font-size:18px}summary>span>span{font-size:14px}summary .icon{wid
  .paper:lang(ko) section{padding:11pt 0}
  .paper:lang(en) p,.paper:lang(en) .stack>div{font-size:9.3pt}
 }
+
+/* A short reading path in each room, using its own palette. */
+.intro .links{flex-wrap:wrap;row-gap:14px}
+.reading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.reading a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-content:start;padding:25px clamp(16px,2vw,32px) 32px;transition:background .18s}
+.reading a+a{border-left:1px solid var(--rule)}
+.reading span{grid-column:1/-1;color:var(--accent);font:500 12px/1.5 var(--mono);letter-spacing:.07em}
+.reading strong{font:650 clamp(18px,1.55vw,24px)/1.4 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.reading .icon{color:var(--accent);align-self:center;transform:rotate(45deg)}
+.reading a:is(:hover,:focus-visible){background:var(--panel)}
+.reading a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.studio .reading{margin-top:32px}
+@media(max-width:800px){
+  .reading{grid-template-columns:1fr}
+  .reading a{padding:17px 4px;gap:4px 16px}
+  .reading a+a{border-left:0;border-top:1px solid var(--rule)}
+  .reading span{font-size:11px}
+}

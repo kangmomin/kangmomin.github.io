@@ -60,7 +60,7 @@ const test=async(language,route)=>{
     assert(await p.locator('.road-link').isVisible())
     const start=await p.locator('.pin').first().getAttribute('style')
     await p.locator('#next').click()
-    await p.waitForTimeout(150)
+    await p.waitForFunction(previous=>document.querySelector('.pin')?.getAttribute('style')!==previous,start,{timeout:10000})
     assert.notEqual(start,await p.locator('.pin').first().getAttribute('style'))
     await p.locator('#motion').click()
     assert.equal(await p.locator('#motion.paused').count(),0)
@@ -198,6 +198,34 @@ try{
    if(route==='lab')await p.waitForSelector('#workflow-data[open]')
  }
  console.log('12 previous addresses OK')
+ for(const lang of ['','en']){
+   const pageUrl=route=>pathToFileURL(path.join(root,lang,route,'index.html')).href
+   await p.setViewportSize({width:320,height:580})
+   await p.goto(pageUrl(''))
+   await p.locator('.quick a[href$="resume/index.html"]').click()
+   assert.equal(p.url(),pageUrl('resume'))
+   await p.goto(pageUrl(''))
+   await p.locator('.quick a[href$="#harness"]').click()
+   await p.waitForSelector('#harness[open] summary')
+   assert.equal(p.url(),pageUrl('lab')+'#harness')
+   await p.evaluate(()=>document.fonts.ready)
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   await p.locator('.lang').click()
+   await p.waitForSelector('#harness[open] summary')
+   assert.equal(await p.locator('html').getAttribute('lang'),lang?'ko':'en')
+   assert.equal(new URL(p.url()).hash,'#harness')
+   for(const room of ['career','lab','studio']){
+     await p.goto(pageUrl(room))
+     const links=p.locator('.reading a')
+     assert.equal(await links.count(),3)
+     for(const link of await links.all()){
+       const id=await link.getAttribute('href')
+       await link.click()
+       await p.waitForSelector(id+'[open]')
+     }
+   }
+ }
+ console.log('Reading paths and bilingual harness study OK')
  await p.goto(pathToFileURL(path.join(root,'index.html')).href)
  await p.waitForSelector('.fallback')
  await p.locator('.shortcuts a').nth(2).click()

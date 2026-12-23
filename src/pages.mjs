@@ -31,13 +31,22 @@ export function render(page,en) {
   const link=(name='index',english=en)=>root+(english?'en/':'')+(name==='index'?'':name+'/')+'index.html'
   const name=t('강모민','Momin Kang')
   const areas=[
-    ['career','server',t('서버실','Server Room'),t('채용 · 경력','Career & résumé')],
-    ['lab','lab',t('연구실','Lab'),t('개발 · 실험','Code & experiments')],
+    ['career','server',t('서버실','Server Room'),t('경력 · 이력서','Career & résumé')],
+    ['lab','lab',t('연구실','Lab'),t('실험 · 개발 글','Code & experiments')],
     ['studio','studio',t('스튜디오','Studio'),t('외주 · 협업','Client work')]
   ]
   const title={roadmap:t('개발 로드맵','My roadmap'),index:t('강모민 · 백엔드 개발자','Momin Kang · Backend Engineer'),career:t('백엔드 개발 경력','Backend engineering'),lab:t('개발 실험실','Engineering lab'),studio:t('협업 스튜디오','Selected work'),resume:t('이력서','Résumé')}[page]
-  const description=t('Go 백엔드 개발자 강모민의 경력과 기술 사례, AI 개발 실험, 협업 프로젝트를 소개합니다.','Go backend engineer Momin Kang’s work, technical case studies, experiments with AI and collaborations.')
+  const description={
+    index:t('Go 백엔드 개발자 강모민입니다. 온라인 강의 서버 운영, AI 도구 실험, 협업 프로젝트를 기록합니다.','Momin Kang, Go backend engineer. Production cases, AI experiments and client projects.'),
+    career:t('진도 저장 쿼리부터 환불 이벤트 처리까지, 강모민이 온라인 강의 서버를 만들고 운영하며 마주친 문제들.','How I built and ran a course backend, from slow progress updates to out-of-order refunds.'),
+    lab:t('하네스가 제값을 할까? 같은 앱을 열두 번 만든 실험과 실제 PR 51건 비교.','A harness benchmark across twelve builds and a comparison of 51 pull requests.'),
+    studio:t('도매 주문부터 대화형 동화까지, INAB에서 함께 만든 프로젝트 아홉 건과 제가 맡은 일.','Nine client projects at INAB, from wholesale ordering to interactive stories, and my role in each.'),
+    roadmap:t('중학교 2학년 때 만난 아두이노부터 지금 만드는 개발 도구까지, 강모민의 개발 기록.','From my first Arduino in middle school to the tools I build for developers today.'),
+    resume:t('백엔드 개발자 강모민의 이력서. PostMath와 INAB에서 맡은 일, 기술과 발표 기록.','Momin Kang’s résumé. Backend engineering at PostMath, work at INAB, technical skills and talks.')
+  }[page]
   const isHome=page==='index'
+  const canonical=english=>'https://kangmomin.github.io/'+(english?'en/':'')+(isHome?'':page+'/')
+  const documentTitle=isHome?brand+' — '+title:title+' — '+brand
   const lang=`<a class="lang" href="${link(page,!en)}" lang="${en?'ko':'en'}" hreflang="${en?'ko':'en'}" aria-label="${t('EN · Switch to English','KO · 한국어로 전환')}">${icon('globe')}${t('EN','KO')}</a>`
   const lens=areas.some(([key])=>key===page)?'#'+page+'/maker':''
   const routeLink=`<a class="road-link" href="${link('roadmap')}${lens}" ${page==='roadmap'?'aria-current="page"':''}>${icon('train')}${t('로드맵','Roadmap')}</a>`
@@ -49,7 +58,13 @@ export function render(page,en) {
   <main class="portal">
     <div class="sky" aria-hidden="true">${skyline()}</div>
     <div id="map"><canvas aria-hidden="true"></canvas></div>
-    <div class="hero"><h1>${brand}<span aria-hidden="true">.</span></h1><p>${title}</p></div>
+    <div class="hero"><h1>${brand}<span aria-hidden="true">.</span></h1>
+      <p>${t('강모민 · Go 백엔드 개발자','Momin Kang · Go backend engineer')}</p>
+      <nav class="quick" aria-label="${t('이력서와 개발 실험','Résumé and experiments')}">
+        <a href="${link('resume')}">${t('이력서','Résumé')} ${icon('arrow')}</a>
+        <a href="${link('lab')}#harness">${t('AI 하네스 실험', 'AI harness experiment')} ${icon('arrow')}</a>
+      </nav>
+    </div>
     <div id="pins">${areas.map(([id,ic,label],i)=>`<a class="pin place${i}" href="${link(id)}" data-id="${i}">${icon(ic)}${label}${icon('external')}<i></i></a>`).join('')}</div>
     <div class="dock">
     <nav class="shortcuts" aria-label="${t('목적별 바로 가기','Destinations')}">${areas.map(([id,ic,label,desc],i)=>`<a class="place${i}" href="${link(id)}" data-id="${i}"><span class="index">0${i+1}</span><span class="place"><b>${label}</b><span>${desc}</span></span>${icon('arrow')}</a>`).join('')}</nav>
@@ -62,7 +77,15 @@ export function render(page,en) {
   return `<!doctype html>
 <html lang="${en?'en':'ko'}"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${isHome?brand+' — '+title:title+' — '+brand}</title><meta name="description" content="${description}">
+<title>${documentTitle}</title><meta name="description" content="${description}">
+<link rel="canonical" href="${canonical(en)}">
+<link rel="alternate" hreflang="ko" href="${canonical(false)}">
+<link rel="alternate" hreflang="en" href="${canonical(true)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${documentTitle}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${canonical(en)}">
+<meta property="og:image" content="https://kangmomin.github.io/assets/city.png">
 <meta name="theme-color" content="${isHome?'#342853':page==='lab'?'#111514':'#fafafa'}">
 <link rel="icon" href="${root}assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${root}assets/base.css"><link rel="stylesheet" href="${root}assets/${isHome?'city':'inside'}.css">
