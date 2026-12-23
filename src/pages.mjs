@@ -39,7 +39,7 @@ export function render(page,en) {
   const description={
     index:t('Go 백엔드 개발자 강모민입니다. 온라인 강의 서버 운영, AI 도구 실험, 협업 프로젝트를 기록합니다.','Momin Kang, Go backend engineer. Production cases, AI experiments and client projects.'),
     career:t('진도 저장 쿼리부터 환불 이벤트 처리까지, 강모민이 온라인 강의 서버를 만들고 운영하며 마주친 문제들.','How I built and ran a course backend, from slow progress updates to out-of-order refunds.'),
-    lab:t('하네스가 제값을 할까? 같은 앱을 열두 번 만든 실험, 실제 PR 51건 비교와 LoRA 공부 기록.','A harness benchmark across twelve builds, a comparison of 51 pull requests and my notes on LoRA.'),
+    lab:t('하네스가 제값을 할까? 같은 앱을 열두 번 만든 실험과 실제 PR 51건 비교.','A harness benchmark across twelve builds and a comparison of 51 pull requests.'),
     studio:t('도매 주문부터 대화형 동화까지, INAB에서 함께 만든 프로젝트 아홉 건과 제가 맡은 일.','Nine client projects at INAB, from wholesale ordering to interactive stories, and my role in each.'),
     roadmap:t('중학교 2학년 때 만난 아두이노부터 지금 만드는 개발 도구까지, 강모민의 개발 기록.','From my first Arduino in middle school to the tools I build for developers today.'),
     resume:t('백엔드 개발자 강모민의 이력서. PostMath와 INAB에서 맡은 일, 기술과 발표 기록.','Momin Kang’s résumé. Backend engineering at PostMath, work at INAB, technical skills and talks.')
@@ -60,9 +60,9 @@ export function render(page,en) {
     <div id="map"><canvas aria-hidden="true"></canvas></div>
     <div class="hero"><h1>${brand}<span aria-hidden="true">.</span></h1>
       <p>${t('강모민 · Go 백엔드 개발자','Momin Kang · Go backend engineer')}</p>
-      <nav class="quick" aria-label="${t('이력서와 새 글','Résumé and latest note')}">
+      <nav class="quick" aria-label="${t('이력서와 개발 실험','Résumé and experiments')}">
         <a href="${link('resume')}">${t('이력서','Résumé')} ${icon('arrow')}</a>
-        <a href="${link('lab')}#lora">${t('LoRA로 어디까지 깎을 수 있을까?', 'How far can I push LoRA?')} ${icon('arrow')}</a>
+        <a href="${link('lab')}#harness">${t('AI 하네스 실험', 'AI harness experiment')} ${icon('arrow')}</a>
       </nav>
     </div>
     <div id="pins">${areas.map(([id,ic,label],i)=>`<a class="pin place${i}" href="${link(id)}" data-id="${i}">${icon(ic)}${label}${icon('external')}<i></i></a>`).join('')}</div>
