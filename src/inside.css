@@ -189,3 +189,37 @@ summary strong{font-size:18px}summary>span>span{font-size:14px}summary .icon{wid
  .paper:lang(ko) section{padding:11pt 0}
  .paper:lang(en) p,.paper:lang(en) .stack>div{font-size:9.3pt}
 }
+
+/* A short reading path in each room, using its own palette. */
+.intro .links{flex-wrap:wrap;row-gap:14px}
+.reading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.reading a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-content:start;padding:25px clamp(16px,2vw,32px) 32px;transition:background .18s}
+.reading a+a{border-left:1px solid var(--rule)}
+.reading span{grid-column:1/-1;color:var(--accent);font:500 12px/1.5 var(--mono);letter-spacing:.07em}
+.reading strong{font:650 clamp(18px,1.55vw,24px)/1.4 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.reading .icon{color:var(--accent);align-self:center;transform:rotate(45deg)}
+.reading a:is(:hover,:focus-visible){background:var(--panel)}
+.reading a:focus-visible,.notebook summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.studio .reading{margin-top:32px}
+.notebook{scroll-margin-top:20px;background:var(--panel);border-top:1px solid var(--rule)}
+.notebook>summary{grid-template-columns:26% minmax(0,1fr) auto;border:0;padding:24px clamp(16px,2vw,32px)}
+.notebook .tag{color:var(--accent);font-size:12px;white-space:normal}
+.notebook article{max-width:760px;margin:auto;padding:24px 28px 64px;font-size:18px;line-height:1.88;letter-spacing:-.012em}
+.notebook article p+p,.notebook article h3+p{margin-top:1.1em}
+.notebook article h3{font:700 clamp(23px,2.4vw,32px)/1.35 var(--display);letter-spacing:-.04em;margin-top:2em}
+.notebook article a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent)}
+.notebook figure{margin:32px 0;background:var(--bg);text-align:center;padding:24px 12px}
+.notebook pre{font:500 clamp(14px,3.5vw,22px)/1.65 var(--mono);margin:0 0 16px;white-space:pre;overflow:auto}
+.notebook pre b{color:var(--accent);font-weight:inherit;border-bottom:2px solid}
+.notebook figcaption,.notebook .sources{color:var(--muted);font-size:15px}
+.notebook blockquote{margin:30px 0;border-left:3px solid var(--accent);padding:4px 0 4px 20px}
+.notebook .sources{margin-top:40px;border-top:1px solid var(--rule);padding-top:18px}
+@media(max-width:800px){
+  .reading{grid-template-columns:1fr}
+  .reading a{padding:17px 4px;gap:4px 16px}
+  .reading a+a{border-left:0;border-top:1px solid var(--rule)}
+  .reading span{font-size:11px}
+  .notebook>summary{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:20px 16px}
+  .notebook .tag{grid-column:1/-1}
+  .notebook article{font-size:16px;padding:12px 16px 36px}
+}
