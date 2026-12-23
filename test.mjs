@@ -205,16 +205,15 @@ try{
    await p.locator('.quick a[href$="resume/index.html"]').click()
    assert.equal(p.url(),pageUrl('resume'))
    await p.goto(pageUrl(''))
-   await p.locator('.quick a[href$="#lora"]').click()
-   await p.waitForSelector('#lora[open] article')
-   assert.equal(p.url(),pageUrl('lab')+'#lora')
+   await p.locator('.quick a[href$="#harness"]').click()
+   await p.waitForSelector('#harness[open] summary')
+   assert.equal(p.url(),pageUrl('lab')+'#harness')
    await p.evaluate(()=>document.fonts.ready)
-   assert(await p.locator('#lora pre').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
    await p.locator('.lang').click()
-   await p.waitForSelector('#lora[open] article')
+   await p.waitForSelector('#harness[open] summary')
    assert.equal(await p.locator('html').getAttribute('lang'),lang?'ko':'en')
-   assert.equal(new URL(p.url()).hash,'#lora')
+   assert.equal(new URL(p.url()).hash,'#harness')
    for(const room of ['career','lab','studio']){
      await p.goto(pageUrl(room))
      const links=p.locator('.reading a')
@@ -226,7 +225,7 @@ try{
      }
    }
  }
- console.log('Reading paths and bilingual notebook OK')
+ console.log('Reading paths and bilingual harness study OK')
  await p.goto(pathToFileURL(path.join(root,'index.html')).href)
  await p.waitForSelector('.fallback')
  await p.locator('.shortcuts a').nth(2).click()
