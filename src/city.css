@@ -66,3 +66,18 @@ body.index{height:100svh;min-height:580px;position:relative;isolation:isolate;ov
 @media(max-width:730px),(max-aspect-ratio:4/5){
 .fallback .pin.place0{left:20%;top:48%}.fallback .pin.place1{left:52%;top:43%}.fallback .pin.place2{left:80%;top:49%}
 }
+
+/* The pin layout measures .hero, including these two keyboard-accessible links. */
+.hero{max-width:calc(100% - 2 * var(--pad))}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0 2px;font:600 14px/1.35 var(--sans);letter-spacing:-.02em}
+.quick a{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #fff5;border-radius:8px;background:#211c38ed;color:#fff9f2;pointer-events:auto;text-shadow:none}
+.quick a:first-child{background:#ffe2bb;color:#302343;border-color:transparent}
+.quick .icon{width:16px;height:16px}
+.quick a:is(:hover,:focus-visible){background:#fff9f2;color:#241d35;outline:2px solid #241d35;outline-offset:2px}
+@media(max-width:730px),(max-height:680px){
+ .quick{margin:12px 0 0;gap:6px;font-size:13px}
+ .quick a{gap:5px;padding:9px 10px}
+ .quick .icon{width:13px;height:13px}
+}
+@media(max-width:390px){.quick{font-size:12px}.quick a{padding:10px 8px}.quick a:last-child .icon{display:none}}
+@media(max-height:680px){.fallback .pin.place0,.fallback .pin.place1{top:48%}.fallback .pin.place2{top:53%}}
