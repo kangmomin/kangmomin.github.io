@@ -44,9 +44,9 @@ export function render(page,en) {
     roadmap:t('중학교 2학년 때 만난 아두이노부터 지금 만드는 개발 도구까지, 강모민의 개발 기록.','From my first Arduino in middle school to the tools I build for developers today.'),
     resume:t('백엔드 개발자 강모민의 이력서. PostMath와 INAB에서 맡은 일, 기술과 발표 기록.','Momin Kang’s résumé. Backend engineering at PostMath, work at INAB, technical skills and talks.')
   }[page]
+  const isHome=page==='index'
   const canonical=english=>'https://kangmomin.github.io/'+(english?'en/':'')+(isHome?'':page+'/')
   const documentTitle=isHome?brand+' — '+title:title+' — '+brand
-  const isHome=page==='index'
   const lang=`<a class="lang" href="${link(page,!en)}" lang="${en?'ko':'en'}" hreflang="${en?'ko':'en'}" aria-label="${t('EN · Switch to English','KO · 한국어로 전환')}">${icon('globe')}${t('EN','KO')}</a>`
   const lens=areas.some(([key])=>key===page)?'#'+page+'/maker':''
   const routeLink=`<a class="road-link" href="${link('roadmap')}${lens}" ${page==='roadmap'?'aria-current="page"':''}>${icon('train')}${t('로드맵','Roadmap')}</a>`
