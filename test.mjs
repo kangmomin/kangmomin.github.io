@@ -60,7 +60,7 @@ const test=async(language,route)=>{
     assert(await p.locator('.road-link').isVisible())
     const start=await p.locator('.pin').first().getAttribute('style')
     await p.locator('#next').click()
-    await p.waitForTimeout(150)
+    await p.waitForFunction(previous=>document.querySelector('.pin')?.getAttribute('style')!==previous,start,{timeout:10000})
     assert.notEqual(start,await p.locator('.pin').first().getAttribute('style'))
     await p.locator('#motion').click()
     assert.equal(await p.locator('#motion.paused').count(),0)
